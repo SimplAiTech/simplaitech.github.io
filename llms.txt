@@ -20,6 +20,17 @@ ARGUS is an autonomous algorithmic trading system for MetaTrader 5 (MT5), built 
 
 ## Products
 
+### Teleport by Argus — $89 (MQL5 Market)
+- Telegram to MetaTrader 5 signal copier for one MT5 account
+- Reads your own Telegram channels and groups, including private ones
+- Just the Expert Advisor: no companion app, no DLL, no bot; runs on MQL5 VPS 24/7
+- Follows the author after entry: breakeven, SL moves, partial and full close
+- Buy: https://www.mql5.com/en/market/product/215553
+
+### Teleport PRO by Argus — coming soon
+- Windows app: copies Telegram signals to several MT5 accounts at once, including prop-firm accounts
+- Text and picture signals, channel backtest, alerts to your own Telegram bot
+
 ### ARGUS Lite — $20 one-time
 - Entry-level access
 - Single MT5 account connection
