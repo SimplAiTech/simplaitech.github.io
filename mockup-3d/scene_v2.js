@@ -211,10 +211,17 @@ const amber = new THREE.MeshStandardMaterial({ color: 0xb85a10, emissive: 0x1c08
 const metal = new THREE.Group(); scene.add(metal);
 const warm = new THREE.PointLight(0xff8a20, 2.2, 7); warm.position.set(0, 0, 1.6); metal.add(warm);
 const ring = (r, tube, m, arc = Math.PI * 2) => new THREE.Mesh(new THREE.TorusGeometry(r, tube, 12, 160, arc), m);
-const rA = ring(1.52, 0.03, steel), rB = ring(1.8, 0.055, steel), rC = ring(2.62, 0.02, amber);
-metal.add(rA, rB, rC);
-const seg = new THREE.Group(); metal.add(seg);                       // сегментированное кольцо — как диск сейфа
-for (let k = 0; k < 8; k++) { const m = ring(2.18, 0.05, k % 2 ? steel : amber, Math.PI / 5); m.rotation.z = k * Math.PI / 4; seg.add(m); }
+const pieces = [], ringGroups = [];
+function shardRing(r, tube, mats, n) {                 // кольцо из n осколков с маленькими зазорами
+  const g = new THREE.Group(); metal.add(g); ringGroups.push(g);
+  for (let k = 0; k < n; k++) { const arc = Math.PI * 2 / n, m = ring(r, tube, mats[k % mats.length], arc * 0.94);
+    const holder = new THREE.Group(); holder.rotation.z = k * arc; holder.add(m); g.add(holder);
+    const mid = k * arc + arc * 0.47;
+    pieces.push({ m, mid, d: rnd(2.2, 5.5), dz: rnd(1.5, 4.5), sx: rnd(-3, 3), sy: rnd(-3, 3), r }); }
+  return g;
+}
+const rA = shardRing(1.52, 0.03, [steel], 12), rB = shardRing(1.8, 0.055, [steel], 16), rC = shardRing(2.62, 0.02, [amber], 20);
+const seg = shardRing(2.18, 0.05, [amber, steel], 8);
 const tickGeo = new THREE.BoxGeometry(0.022, 0.13, 0.04), ticks = new THREE.InstancedMesh(tickGeo, steel, 72), dm = new THREE.Object3D();
 for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2; dm.position.set(Math.cos(a) * 1.96, Math.sin(a) * 1.96, 0); dm.rotation.z = a - Math.PI / 2;
   dm.scale.y = k % 6 ? 1 : 1.9; dm.updateMatrix(); ticks.setMatrixAt(k, dm.matrix); }
@@ -288,6 +295,7 @@ addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth * 2 - 1;
 
 const names = ["eye", "XAUUSD H4", "signal", "ingot", "dust"];
 const tag = document.getElementById("stageTag");
+const flash = document.getElementById("flash");
 const clock = new THREE.Clock();
 const A = [0, 0, 0], Bp = [0, 0, 0], Ca = new Float32Array(3), Cb = new Float32Array(3);
 function sample(si, i, t, P, Cc, look, blink) {
@@ -308,9 +316,15 @@ function frame() {
   for (const m of [mat, matRefl, mapMat, floorMat, sideMat]) m.uniforms.uTime.value = t;
   const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f), b = Math.min(4, a + 1);
   const look = { x: mouse.x * 0.42, y: mouse.y * 0.3 };
+  const intro = Math.min(1, t / 3.2);                    // око собирается из золотой пыли за 3,2 с
   const ph = t % 6.5, blink = ph > 6.2 ? Math.max(0.06, Math.abs(Math.cos((ph - 6.2) / 0.3 * Math.PI))) : 1;   // моргание
   for (let i = 0; i < N; i++) {
     sample(a, i, t, A, Ca, look, blink); sample(b, i, t, Bp, Cb, look, blink);
+    if (intro < 1 && a === 0) {                          // из темноты: частицы слетаются с краёв к оку
+      const k = Math.min(1, Math.max(0, intro * 1.5 - seed[i] * 0.5)), q = 1 - Math.pow(1 - k, 3), j3 = i * 3, D = SH[4].p;
+      A[0] = D[j3] * 1.6 + (A[0] - D[j3] * 1.6) * q; A[1] = D[j3 + 1] * 2.5 + (A[1] - D[j3 + 1] * 2.5) * q; A[2] = D[j3 + 2] + 4 + (A[2] - D[j3 + 2] - 4) * q;
+      Ca[0] *= 0.25 + 0.75 * q; Ca[1] *= 0.25 + 0.75 * q; Ca[2] *= 0.25 + 0.75 * q;
+    }
     const j = i * 3, w = Math.sin(seed[i] * 50 + t * 0.8) * 0.015;
     pos[j] = A[0] + (Bp[0] - A[0]) * e + w; pos[j + 1] = A[1] + (Bp[1] - A[1]) * e + w; pos[j + 2] = A[2] + (Bp[2] - A[2]) * e;
     col[j] = Ca[0] + (Cb[0] - Ca[0]) * e; col[j + 1] = Ca[1] + (Cb[1] - Ca[1]) * e; col[j + 2] = Ca[2] + (Cb[2] - Ca[2]) * e;
@@ -336,13 +350,25 @@ function frame() {
   metal.position.copy(pts.position); metal.scale.copy(pts.scale); metal.rotation.copy(pts.rotation);
   metal.position.x += look.x * 0.15; metal.position.y += look.y * 0.1;
   rB.rotation.z = t * 0.08; seg.rotation.z = -t * 0.05; ticks.rotation.z = t * 0.03; rC.rotation.z = -t * 0.02;
-  for (const m of metalMats) m.opacity = hero; metal.visible = hero > 0.02; warm.intensity = 2.2 * hero;
+  const asm = Math.min(1, Math.max(0, (t - 0.9) / 2.6)), asmE = 1 - Math.pow(1 - asm, 3);       // сборка сейфа при загрузке
+  const X = Math.max(1 - asmE, Math.min(1, stage * 2.4));                                     // рассыпание при прокрутке
+  const Xe = X * X * (3 - 2 * X);
+  for (const pc of pieces) { pc.m.position.set(Math.cos(pc.mid) * pc.d * Xe, Math.sin(pc.mid) * pc.d * Xe, pc.dz * Xe);
+    pc.m.position.applyAxisAngle(new THREE.Vector3(0, 0, 1), -pc.mid + pc.mid);                // смещение в системе осколка
+    pc.m.rotation.set(pc.sx * Xe, pc.sy * Xe, 0); }
+  ticks.scale.setScalar(1 + Xe * 1.2);
+  for (const m of metalMats) m.opacity = Math.max(hero, stage < 0.45 ? 0.85 - stage : 0) * Math.min(1, t / 1.2); metal.visible = stage < 0.9; warm.intensity = 2.2 * hero;
   sideMat.uniforms.uOp.value = hero * 0.9; sideCandles.visible = !small || hero > 0.02;
   if (small) { sideCandles.position.y = 3.0; floor.visible = false; refl.visible = false; }
   for (const L of layers) { const o = Math.max(0, 1 - Math.abs(stage - L.stageAt) * 1.6); L.m.opacity = o; L.mesh.visible = o > 0.01; }
   // картинка уже даёт пол, дым, карту и свечи — свои частицы этих вещей на первом экране гасим
   floor.visible = false; refl.visible = false; for (const sp of smoke) sp.visible = false;
   mapMat.uniforms.uOp.value = (1 - hero) * 0.7; sideMat.uniforms.uOp.value = 0;
+  const fly = stage < 1 ? Math.sin(Math.min(1, stage) * Math.PI) : 0, fe = fly * fly * (3 - 2 * fly);
+  const tgt = new THREE.Vector3(pts.position.x * fe, pts.position.y * fe, 0);
+  camera.position.set(tgt.x, tgt.y, 10 - 8.6 * fe); camera.lookAt(tgt);
+  flash.style.opacity = Math.max(0, 1 - Math.abs(stage - 0.5) * 4.5) * 0.9;
+  for (const L of layers) L.m.opacity *= Math.min(1, t / 2.2);
   composer.render();
   if (!reduce) requestAnimationFrame(frame);
 }
