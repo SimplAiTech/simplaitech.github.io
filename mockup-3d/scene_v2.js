@@ -27,6 +27,7 @@ const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), sm
 composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
+const FLOOR = -2.95;
 const rnd = (a, b) => a + Math.random() * (b - a);
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
 const GOLD = [1.0, 0.6, 0.1], PALE = [1.0, 0.82, 0.45], DEEP = [0.85, 0.32, 0.03], RED = [0.7, 0.16, 0.05], DIM = [0.22, 0.11, 0.02], STEEL = [0.72, 0.74, 0.78], FIRE = [1.0, 0.45, 0.02];
@@ -163,19 +164,68 @@ pos.set(SH[0].p); col.set(SH[0].c);
 geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
 geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
 geo.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
-const mat = new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
-  uniforms: { uSize: { value: (small ? 1.9 : 2.2) * renderer.getPixelRatio() }, uTime: { value: 0 } },
-  vertexShader: `attribute float seed; uniform float uSize; uniform float uTime; varying vec3 vC; varying float vA;
-    void main(){ vC = color; vec4 mv = modelViewMatrix * vec4(position,1.0);
-      float tw = 0.7 + 0.3*sin(uTime*1.7 + seed*60.0); vA = tw;
-      gl_PointSize = uSize * (10.0 / -mv.z) * (0.55 + seed*0.9); gl_Position = projectionMatrix * mv; }`,
-  fragmentShader: `varying vec3 vC; varying float vA;
-    void main(){ float d = length(gl_PointCoord - 0.5); if(d > 0.5) discard;
-      float a = pow(1.0 - d*2.0, 1.6); gl_FragColor = vec4(vC, a * 0.34 * vA); }`,
-});
+// общий шейдер частиц; uRefl=1 — отражение в мокром полу (зеркально ниже uFloor, гаснет вглубь, рябь)
+function pointsMat(refl) {
+  return new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+    uniforms: { uSize: { value: (small ? 1.9 : 2.2) * renderer.getPixelRatio() }, uTime: { value: 0 }, uRefl: { value: refl ? 1 : 0 },
+                uFloor: { value: FLOOR }, uOp: { value: 1 } },
+    vertexShader: `attribute float seed; uniform float uSize; uniform float uTime; uniform float uRefl; uniform float uFloor; uniform float uOp;
+      varying vec3 vC; varying float vA;
+      void main(){ vC = color; vec4 wp = modelMatrix * vec4(position,1.0);
+        float fade = 1.0;
+        if (uRefl > 0.5) { fade = clamp(1.0 - (uFloor - wp.y) / 2.2, 0.0, 1.0); fade = fade * fade * 0.65; if (wp.y > uFloor) fade = 0.0;
+          wp.x += sin(wp.y * 14.0 + uTime * 2.2) * 0.035; }
+        vec4 mv = viewMatrix * wp;
+        float tw = 0.7 + 0.3*sin(uTime*1.7 + seed*60.0); vA = tw * fade * uOp;
+        gl_PointSize = uSize * (10.0 / -mv.z) * (0.55 + seed*0.9) * (uRefl > 0.5 ? 1.4 : 1.0); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `varying vec3 vC; varying float vA;
+      void main(){ float d = length(gl_PointCoord - 0.5); if(d > 0.5 || vA < 0.002) discard;
+        float a = pow(1.0 - d*2.0, 1.6); gl_FragColor = vec4(vC, a * 0.34 * vA); }`,
+  });
+}
+const mat = pointsMat(false), matRefl = pointsMat(true);
 const pts = new THREE.Points(geo, mat);
 scene.add(pts);
+const refl = new THREE.Points(geo, matRefl);            // отражение ока в мокром полу (только первый экран)
+refl.matrixAutoUpdate = false;
+scene.add(refl);
+
+// ---------- карта мира огнями (фон, как на баннере) ----------
+const mapPts = await (await fetch("map.json")).json();
+const mg = new THREE.BufferGeometry(), mN = mapPts.length;
+const mp = new Float32Array(mN * 3), mc = new Float32Array(mN * 3), ms = new Float32Array(mN);
+mapPts.forEach(([x, y, w], i) => { mp.set([x * 8.5, y * 4.3, 0], i * 3); mc.set(w === 1 ? mixc(FIRE, PALE, Math.random() * 0.7) : w === 2 ? mixc([0.55, 0.3, 0.07], [0.8, 0.5, 0.15], Math.random()) : mixc([0.3, 0.16, 0.04], [0.5, 0.28, 0.08], Math.random()), i * 3); ms[i] = Math.random() * (w === 1 ? 1 : 0.45); });
+mg.setAttribute("position", new THREE.BufferAttribute(mp, 3)); mg.setAttribute("color", new THREE.BufferAttribute(mc, 3)); mg.setAttribute("seed", new THREE.BufferAttribute(ms, 1));
+const mapMat = pointsMat(false);
+const map = new THREE.Points(mg, mapMat);
+map.position.set(small ? 0 : 1.2, small ? 3.2 : 1.3, -5); map.scale.setScalar(small ? 0.8 : 1.15);
+scene.add(map);
+
+// ---------- линия горизонта и мокрый пол ----------
+const fN = 2600, fg = new THREE.BufferGeometry(), fp = new Float32Array(fN * 3), fc = new Float32Array(fN * 3), fs = new Float32Array(fN);
+for (let i = 0; i < fN; i++) {
+  if (i < fN * 0.55) { fp.set([gauss() * 9, FLOOR + gauss() * 0.012, -0.5 + gauss() * 0.2], i * 3); fc.set(mixc(FIRE, PALE, Math.random()), i * 3); }
+  else { fp.set([rnd(-10, 10), FLOOR - Math.pow(Math.random(), 2) * 1.8, rnd(-1, 2)], i * 3); fc.set(mixc(DIM, FIRE, Math.random() * 0.5), i * 3); }
+  fs[i] = Math.random();
+}
+fg.setAttribute("position", new THREE.BufferAttribute(fp, 3)); fg.setAttribute("color", new THREE.BufferAttribute(fc, 3)); fg.setAttribute("seed", new THREE.BufferAttribute(fs, 1));
+const floorMat = pointsMat(false);
+const floor = new THREE.Points(fg, floorMat);
+scene.add(floor);
+
+// ---------- дым по краям (мягкие спрайты) ----------
+const sc = document.createElement("canvas"); sc.width = sc.height = 128; const sg = sc.getContext("2d");
+for (let k = 0; k < 26; k++) { const x = 64 + gauss() * 22, y = 64 + gauss() * 22, r = rnd(14, 40), gr = sg.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, "rgba(255,255,255,0.10)"); gr.addColorStop(1, "rgba(255,255,255,0)"); sg.fillStyle = gr; sg.fillRect(0, 0, 128, 128); }
+const smokeTex = new THREE.CanvasTexture(sc);
+const smoke = [];
+for (let k = 0; k < (small ? 14 : 28); k++) {
+  const m = new THREE.SpriteMaterial({ map: smokeTex, color: new THREE.Color(0.75, 0.5, 0.28), transparent: true, opacity: 0, depthWrite: false });
+  const sp = new THREE.Sprite(m); const side = k % 2 ? 1 : -1;
+  sp.userData = { side, x0: side * rnd(5.5, 9.5), y0: FLOOR + rnd(-0.6, 0.2), sp: rnd(0.04, 0.1), ph: Math.random() * 10, base: rnd(0.05, 0.11) };
+  sp.scale.set(rnd(3, 5.5), rnd(1.6, 2.6), 1); scene.add(sp); smoke.push(sp);
+}
 
 // ---------- прокрутка ----------
 const sections = [...document.querySelectorAll("[data-scene]")];
@@ -209,7 +259,7 @@ function sample(si, i, t, P, Cc, look, blink) {
 function frame() {
   const t = clock.getElapsedTime();
   stage += (target - stage) * 0.055;
-  mat.uniforms.uTime.value = t;
+  for (const m of [mat, matRefl, mapMat, floorMat]) m.uniforms.uTime.value = t;
   const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f), b = Math.min(4, a + 1);
   const look = { x: mouse.x * 0.42, y: mouse.y * 0.3 };
   const ph = t % 6.5, blink = ph > 6.2 ? Math.max(0.06, Math.abs(Math.cos((ph - 6.2) / 0.3 * Math.PI))) : 1;   // моргание
@@ -225,8 +275,17 @@ function frame() {
   pts.position.x += (sx - pts.position.x) * 0.07;
   const sy = small ? (stage < 0.5 ? 3.2 : stage > 2.5 && stage < 3.5 ? 1.8 : 1.7) : (stage > 2.5 && stage < 3.5 ? 0.9 : 0);
   pts.position.y += (sy - pts.position.y) * 0.07;
-  pts.scale.setScalar(small ? (stage < 0.5 ? 0.62 : 0.78) : 1);
+  const ms_ = stage < 0.5 ? 0.62 : stage < 1 ? 0.62 - 0.32 * (stage - 0.5) : stage < 2.5 ? 0.46 : 0.62;
+  pts.scale.setScalar(small ? ms_ : 1);
   tag.textContent = "MOCKUP v2 · scene: " + names[Math.round(stage)] + " · " + N + " particles";
+  const hero = Math.max(0, 1 - stage * 1.6);             // первый экран: пол, отражение и дым
+  matRefl.uniforms.uOp.value = hero; floorMat.uniforms.uOp.value = hero;
+  mapMat.uniforms.uOp.value = 0.5 + hero * 1.1;
+  map.rotation.y = Math.sin(t * 0.05) * 0.06 + mouse.x * 0.03;
+  pts.updateMatrix();
+  refl.matrix.copy(new THREE.Matrix4().makeTranslation(0, 2 * FLOOR, 0).multiply(new THREE.Matrix4().makeScale(1, -1, 1)).multiply(pts.matrix));
+  for (const sp of smoke) { const u = sp.userData, k = ((t * u.sp + u.ph) % 1);
+    sp.position.set(u.x0 + u.side * k * 1.2, u.y0 + k * 0.8, -1 + Math.sin(u.ph) * 1.5); sp.material.opacity = Math.sin(k * Math.PI) * u.base * (0.35 + hero * 0.65); sp.material.rotation = u.ph + t * 0.05; }
   composer.render();
   if (!reduce) requestAnimationFrame(frame);
 }
