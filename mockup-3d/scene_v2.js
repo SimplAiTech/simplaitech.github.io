@@ -235,6 +235,19 @@ const sN = small ? 2200 : 4200, sgeo = new THREE.BufferGeometry(), spos = new Fl
 sgeo.setAttribute("position", new THREE.BufferAttribute(spos, 3)); sgeo.setAttribute("color", new THREE.BufferAttribute(scol, 3)); sgeo.setAttribute("seed", new THREE.BufferAttribute(sse, 1));
 const sideMat = pointsMat(false); const sideCandles = new THREE.Points(sgeo, sideMat); scene.add(sideCandles);
 
+// ---------- фоны из его Gemini по его баннеру: первый экран (пол, дым, карта) и хранилище за слитком ----------
+const loader = new THREE.TextureLoader();
+function bgLayer(file, aspect, dim, stageAt) {
+  const tex = loader.load(file); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, toneMapped: false, color: new THREE.Color(dim, dim, dim), opacity: 0 });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m); mesh.renderOrder = -10; scene.add(mesh);
+  const fit = () => { const d = 22, h = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), w = h * camera.aspect;
+    const ph = Math.max(h, w / aspect), pw = ph * aspect; mesh.scale.set(pw, ph, 1); mesh.position.set(0, 0, -12); };
+  fit(); addEventListener("resize", fit);
+  return { m, mesh, stageAt };
+}
+const layers = [bgLayer(small ? "hero_bg_m.jpg" : "hero_bg.jpg", 2986 / 1280, 0.8, 0), bgLayer("vault_bg.jpg", 2688 / 1512, 0.42, 3)];
+
 // ---------- линия горизонта и мокрый пол ----------
 const fN = 2600, fg = new THREE.BufferGeometry(), fp = new Float32Array(fN * 3), fc = new Float32Array(fN * 3), fs = new Float32Array(fN);
 for (let i = 0; i < fN; i++) {
@@ -326,6 +339,10 @@ function frame() {
   for (const m of metalMats) m.opacity = hero; metal.visible = hero > 0.02; warm.intensity = 2.2 * hero;
   sideMat.uniforms.uOp.value = hero * 0.9; sideCandles.visible = !small || hero > 0.02;
   if (small) { sideCandles.position.y = 3.0; floor.visible = false; refl.visible = false; }
+  for (const L of layers) { const o = Math.max(0, 1 - Math.abs(stage - L.stageAt) * 1.6); L.m.opacity = o; L.mesh.visible = o > 0.01; }
+  // картинка уже даёт пол, дым, карту и свечи — свои частицы этих вещей на первом экране гасим
+  floor.visible = false; refl.visible = false; for (const sp of smoke) sp.visible = false;
+  mapMat.uniforms.uOp.value = (1 - hero) * 0.7; sideMat.uniforms.uOp.value = 0;
   composer.render();
   if (!reduce) requestAnimationFrame(frame);
 }
