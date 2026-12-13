@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Live challenge accounts — Teleport PRO by Argus</title><meta name="description" content="Prop-firm challenge accounts traded with Teleport PRO, live: balance, equity and equity line." />
+<link rel="icon" href="../argus.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../site.css" />
+<style>
+  .acc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .acc { position:relative; padding:26px 26px 18px; border-radius:12px; background:linear-gradient(160deg, rgba(30,26,22,.82), rgba(10,8,6,.92)); backdrop-filter:blur(14px); }
+  .acc::before { content:""; position:absolute; inset:0; border-radius:12px; padding:1px; pointer-events:none; background:linear-gradient(135deg,#e8eaee 0%,#6d7078 30%,#f59a1b 60%,#3a3c42 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.5; }
+  .acc .hd { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .acc .nm { font-family:'Cormorant Garamond',serif; font-size:30px; } .acc .tot { font-family:'IBM Plex Mono',monospace; font-size:14px; }
+  .acc .row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+  .acc .row div span { display:block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); }
+  .acc .row div b { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:17px; color:#eee6d6; }
+  .acc canvas { width:100%; height:90px; margin-top:16px; display:block; }
+  @media (max-width:860px) { .acc-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body data-root="../" data-bg="hero_bg.jpg" data-bg-aspect="2.3328125">
+<canvas id="scene"></canvas><div class="vignette"></div>
+<nav><a class="logo" href="../index.html" style="text-decoration:none">ARGUS<small>BY SIMPLAI.TECH</small></a><ul><li><a href="../tudas/">TUDAS</a></li><li><a href="../index.html#s-teleport">Teleport</a></li><li><a href="../index.html#s-live">Live</a></li><li><a href="../products/">Products</a></li><li><a href="../learn/">Guides</a></li><li><a href="../argus/">ARGUS</a></li></ul><a class="pill" href="https://www.mql5.com/en/market/product/209817" target="_blank" rel="noopener">Try TUDAS free</a></nav>
+<div class="ticker"><span class="dot"></span>XAUUSD <b id="px">—</b> <i id="pxchg"></i></div>
+<button id="snd" class="snd">SOUND OFF</button>
+<div id="cur" class="cur"><i></i></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div>
+<main>
+
+  <section class="page-hero" style="min-height:60vh"><div class="wrap">
+    <div class="crumbs hh"><a href="../index.html">ARGUS</a> / Live accounts</div>
+    <div class="label hh"><span class="dot"></span>Live accounts</div>
+    <h1 class="hh">My challenge accounts.<br><em>In real time.</em></h1>
+    <p class="lead2 hh">The prop-firm challenge accounts I trade, copied by Teleport PRO by Argus. Balance, equity and the equity line update automatically every few minutes. Account numbers are hidden. Wins and losses are shown as they are.</p>
+    <div class="mono hh" id="acc-upd">—</div>
+  </div></section>
+  <section class="sec" style="padding-top:10px"><div class="wrap">
+    <div id="acc-grid" class="acc-grid"></div>
+    <div id="acc-empty" class="glass reveal" style="display:none;max-width:760px">
+      <div class="kk">CONNECTING</div><h3>The live feed is being connected.</h3>
+      <p>The account cards appear here as soon as the first update arrives from the trading terminal.</p>
+    </div>
+    <p class="note">Real prop-firm accounts traded with Teleport PRO by Argus. Not an offer or investment advice; trading involves risk and past results do not guarantee future results.</p>
+  </div></section>
+</main>
+<footer class="site">
+  <div><div class="logo">ARGUS<small>BY SIMPLAI.TECH</small></div><p style="margin-top:16px;max-width:320px;line-height:1.7">Gold traded live with TUDAS on the chart. Indicators, Expert Advisors and tools for MetaTrader 5.</p></div>
+  <div><div class="h">Products</div><a href="../tudas/">TUDAS by ARGUS</a><a href="../products/">Teleport by Argus</a><a href="../products/">All products</a><a href="../argus/">ARGUS V9</a></div>
+  <div><div class="h">Learn</div><a href="../learn/">Guides</a><a href="https://www.youtube.com/@tudasgold" target="_blank" rel="noopener">YouTube · live gold</a><a href="https://t.me/+_ktABNUeWCY2YmEx" target="_blank" rel="noopener">Telegram · free signals</a></div>
+  <div><div class="h">Contact</div><a href="mailto:yevhen.hladchenko1@gmail.com">Email</a><a href="https://www.mql5.com/en/users/yevhenhladchenko/seller" target="_blank" rel="noopener">MQL5</a><a href="https://www.linkedin.com/in/yevhen-hladchenko-8aa625247/" target="_blank" rel="noopener">LinkedIn</a></div>
+</footer>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/jsm/"}}</script>
+<script type="module" src="../sub.js"></script><script type="module" src="../accounts.js"></script><script type="module" src="../fx.js"></script>
+</body></html>

@@ -114,6 +114,38 @@
   html.xhair .trail { display:block; position:fixed; left:-4px; top:-4px; width:8px; height:8px; border-radius:50%; z-index:49; pointer-events:none;
     background:radial-gradient(circle, rgba(255,190,90,.9), rgba(245,120,10,0)); }
   @media (max-width: 860px) { .ticker { left:12px; bottom:12px; font-size:11px; } .snd { top:auto; bottom:12px; right:12px; } .stage-tag { display:none; } }
+
+  .btn.big { padding:20px 38px; font-size:13px; box-shadow:0 10px 40px -10px rgba(245,154,27,.7); }
+  .textlink { align-self:center; color:var(--muted); font-size:13px; letter-spacing:1px; text-decoration:none; margin-left:10px; border-bottom:1px solid var(--line); padding-bottom:2px; }
+  .textlink:hover { color:var(--gold2); }
+  .player { position:relative; cursor:pointer; background:#000 !important; }
+  .player img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .player iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .player .play { position:relative; z-index:2; background:rgba(255,0,0,.9); border:0; border-radius:14px; width:84px; height:58px; color:#fff; font-size:24px; cursor:pointer; box-shadow:0 8px 30px rgba(0,0,0,.6); }
+  .ptag { position:absolute; top:14px; left:14px; z-index:2; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:2px; color:#fff; padding:6px 11px; background:rgba(10,8,6,.8); border:1px solid var(--line); border-radius:4px; }
+  .ptag.live { background:#e5484d; border-color:#e5484d; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:40px 0; }
+  .stat { background:rgba(8,6,4,.85); padding:26px 22px; }
+  .stat b { display:block; font-family:'Cormorant Garamond',serif; font-weight:400; font-size:52px; line-height:1; background:linear-gradient(180deg,#ffe2a8,#e07a0c); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .stat span { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--muted); }
+  .logbox { background:linear-gradient(160deg, rgba(30,26,22,.78), rgba(10,8,6,.9)); backdrop-filter:blur(14px); border:1px solid var(--line); border-radius:10px; padding:8px 10px 2px; overflow-x:auto; }
+  table.log { width:100%; border-collapse:collapse; font-family:'IBM Plex Mono',monospace; font-size:13px; }
+  table.log th { text-align:left; font-weight:400; color:var(--muted); font-size:10px; letter-spacing:2px; padding:12px 14px; border-bottom:1px solid var(--line); }
+  table.log td { padding:12px 14px; border-bottom:1px solid rgba(245,154,27,.08); color:#ddd6c8; }
+  .note { color:var(--muted); font-size:12px; line-height:1.7; margin-top:16px; }
+  .grid2 { display:grid; grid-template-columns:1.1fr 1fr; gap:60px; align-items:center; }
+  .feat4 { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .glass { position:relative; background:linear-gradient(160deg, rgba(30,26,22,.78), rgba(10,8,6,.9)); backdrop-filter:blur(14px); border-radius:10px; padding:26px; }
+  .glass::before { content:""; position:absolute; inset:0; border-radius:10px; padding:1px; pointer-events:none; background:linear-gradient(135deg,#e8eaee 0%,#6d7078 30%,#f59a1b 60%,#3a3c42 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.5; }
+  .glass h3 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:26px; line-height:1.15; margin:8px 0; }
+  .glass p { color:var(--muted); font-size:14px; line-height:1.7; }
+  .kk { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--gold); }
+  .sig { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:22px; color:var(--gold2); margin-top:10px; }
+  .broker { display:flex; align-items:center; justify-content:space-between; gap:40px; max-width:1100px; padding:40px 44px; }
+  .broker p { max-width:640px; }
+  @media (max-width: 860px) { .stats { grid-template-columns:1fr 1fr; } .grid2, .feat4 { grid-template-columns:1fr; } .broker { flex-direction:column; align-items:flex-start; padding:30px 24px; }
+    table.log { font-size:11px; } table.log th, table.log td { padding:9px 6px; } .textlink { margin:10px 0 0; } }
   .reveal { opacity:0; transform:translateY(40px); }
   .stage-tag { position:fixed; right:22px; bottom:20px; z-index:20; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); background:rgba(0,0,0,.6); padding:6px 10px; border:1px solid var(--line); }
   @media (max-width: 860px) {
@@ -150,10 +182,10 @@
   <section class="hero" id="s-hero" data-scene="0">
     <div class="wrap">
       <div>
-        <div class="label hh"><span class="dot"></span>Gold live · weekdays 8:20 a.m. New York</div>
+        <div class="label hh"><span class="dot"></span><span id="liveLabel">Gold live · weekdays 8:20 a.m. New York</span></div>
         <h1 class="hh">Gold, traded live.<br><em>Watched by ARGUS.</em></h1>
         <p class="lead hh">I'm Yevhen, the developer behind ARGUS and TUDAS. Every weekday I trade XAUUSD live with my own MetaTrader 5 indicator: every entry, stop and exit in real time.</p>
-        <div class="btns hh"><a class="btn solid" href="https://www.youtube.com/@tudasgold" target="_blank" rel="noopener">Watch the stream</a><a class="btn line" href="tudas/">Discover TUDAS</a></div>
+        <div class="btns hh"><a class="btn solid big" href="#s-live" data-play>▶&nbsp; Watch gold live — free</a><a class="textlink" href="tudas/">or discover TUDAS →</a></div>
         <div class="mono hh">MetaTrader 5 · XAUUSD · free demo on MQL5 Market</div>
       </div>
     </div>
@@ -213,11 +245,55 @@
       <div class="label"><span class="dot"></span>Live on YouTube</div>
       <h2>Every weekday, <em>8:20 a.m. New York.</em></h2>
       <p class="lead">Gold traded live with TUDAS on the chart. Every entry, stop and exit, as it happens.</p>
-      <a class="live-box" href="https://www.youtube.com/@tudasgold" target="_blank" rel="noopener" style="text-decoration:none"><div class="play">▶</div></a>
+      <div class="live-box player" id="player" data-ch="UCdADG0L5ckjcnfINVYE6J6A"><img src="img/site/stream-cover.jpg" alt="Gold XAUUSD live with TUDAS by ARGUS" />
+        <span class="ptag" id="ptag">▶ LATEST VIDEOS</span><button class="play" aria-label="Play">▶</button></div>
+      <div class="btns" style="justify-content:center;margin-top:26px"><a class="btn line" href="https://www.youtube.com/@tudasgold" target="_blank" rel="noopener">Subscribe on YouTube</a><a class="btn line" href="https://t.me/+_ktABNUeWCY2YmEx" target="_blank" rel="noopener">Free gold signals on Telegram</a></div>
     </div>
   </section>
 
   <!-- 5. Семья продуктов + статьи -->
+
+
+  <!-- Доказательство: лог сигналов TUDAS в часы эфира (как на нынешней главной) -->
+  <section id="s-signals" data-scene="4">
+    <div class="wrap reveal">
+      <div class="label">From the indicator's live log</div>
+      <h2>What TUDAS signalled <em>during stream hours.</em></h2>
+      <p class="lead">Every signal TUDAS printed on gold between 8:20 and 11:30 a.m. New York time, Nov 09 – Nov 25, 2026. Nothing removed.</p>
+      <div class="stats"><div class="stat"><b>178</b><span>SIGNALS</span></div><div class="stat"><b>48%</b><span>WIN RATE</span></div><div class="stat"><b>1.40</b><span>PROFIT FACTOR</span></div><div class="stat"><b>+$487</b><span>NET · 0.01 LOT</span></div></div>
+      <div class="logbox"><table class="log"><tr><th>TIME (NY)</th><th>SIDE</th><th>ENTRY</th><th>STOP</th><th>EXIT</th><th>0.01 LOT</th></tr><tr><td>Nov 25 · 09:58</td><td class="dn">SELL</td><td>3467.76</td><td>3485.66</td><td>3485.66</td><td class="dn">−$17.90</td></tr><tr><td>Nov 25 · 09:58</td><td class="dn">SELL</td><td>3467.76</td><td>3485.66</td><td>3440.92</td><td class="up">+$26.84</td></tr><tr><td>Nov 25 · 09:58</td><td class="dn">SELL</td><td>3467.76</td><td>3485.66</td><td>3452.10</td><td class="up">+$15.66</td></tr><tr><td>Nov 25 · 09:45</td><td class="dn">SELL</td><td>3463.83</td><td>3499.62</td><td>3499.62</td><td class="dn">−$35.79</td></tr><tr><td>Nov 25 · 09:45</td><td class="dn">SELL</td><td>3460.10</td><td>3478.00</td><td>3478.00</td><td class="dn">−$17.90</td></tr><tr><td>Nov 25 · 09:45</td><td class="dn">SELL</td><td>3460.07</td><td>3477.97</td><td>3433.23</td><td class="up">+$26.84</td></tr><tr><td>Nov 25 · 09:28</td><td class="dn">SELL</td><td>3471.25</td><td>3488.43</td><td>3445.47</td><td class="up">+$25.78</td></tr><tr><td>Nov 25 · 09:00</td><td class="dn">SELL</td><td>3476.84</td><td>3541.71</td><td>3541.71</td><td class="dn">−$64.87</td></tr></table></div>
+      <p class="note">Indicator signals at a fixed 0.01 lot, not account results. Updated 2026-12-02 13:03. Trading involves risk; past results do not guarantee future results.</p>
+    </div>
+  </section>
+
+  <!-- Кто стоит за ARGUS (текст нынешней главной, блок About) -->
+  <section id="s-about" data-scene="4">
+    <div class="wrap grid2">
+      <div class="reveal">
+        <div class="label">The mythology</div>
+        <h2>Named after the <em>Hundred-Eyed Giant.</em></h2>
+        <p class="lead">In Greek mythology, Argus Panoptes — "the all-seeing" — was a giant with a hundred eyes, set to watch and guard without rest. A sentinel that could never be deceived.</p>
+        <p class="lead" style="margin-top:0">ARGUS V9 carries that same mandate: an autonomous trading intelligence that watches every market movement simultaneously, validates signals through AI, and executes with institutional precision — 24 hours a day, through MetaTrader 5.</p>
+        <p class="sig">— Yevhen, the developer behind ARGUS and TUDAS</p>
+      </div>
+      <div class="feat4 reveal">
+        <div class="glass"><div class="kk">◈</div><h3>Autonomous Execution</h3><p>Zero manual intervention required</p></div>
+        <div class="glass"><div class="kk">◉</div><h3>AI Validation</h3><p>ML model screens every signal</p></div>
+        <div class="glass"><div class="kk">◫</div><h3>Multi-Account</h3><p>Simultaneous cross-account trading</p></div>
+        <div class="glass"><div class="kk">◬</div><h3>Cloud Sync</h3><p>Supabase-powered real-time state</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Брокер (партнёрская ссылка, как на нынешней главной) -->
+  <section id="s-broker" data-scene="4" style="min-height:auto">
+    <div class="wrap glass reveal broker">
+      <div><div class="kk">BROKER</div><h3>The broker I trade gold with</h3>
+        <p>I run TUDAS live on IC Markets (Raw spread account). This is my affiliate link — opening an account through it supports the channel at no extra cost to you.</p>
+        <p class="note">Trading CFDs involves significant risk of loss. Not financial advice.</p></div>
+      <a class="btn solid" href="https://ic.com/?camp=94842" target="_blank" rel="noopener sponsored">Open IC Markets account</a>
+    </div>
+  </section>
 
   <section id="s-guides" data-scene="4">
     <div class="wrap">
@@ -242,6 +318,21 @@
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script>
+// плеер эфира: в часы эфира (пн–пт 8:15–11:45 Нью-Йорк) — прямой эфир канала, иначе — последние видео; запуск по клику
+(function () {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+  const g = k => (parts.find(p => p.type === k) || {}).value || "", mins = parseInt(g("hour")) * 60 + parseInt(g("minute"));
+  const live = !["Sat", "Sun"].includes(g("weekday")) && mins >= 495 && mins <= 705;
+  const pl = document.getElementById("player"), ch = pl.dataset.ch, tag = document.getElementById("ptag");
+  if (live) { tag.textContent = "● LIVE NOW"; tag.classList.add("live"); document.getElementById("liveLabel").textContent = "Live now on YouTube"; }
+  const src = live ? `https://www.youtube-nocookie.com/embed/live_stream?channel=${ch}&autoplay=1&rel=0&modestbranding=1`
+                   : `https://www.youtube-nocookie.com/embed/videoseries?list=UU${ch.slice(2)}&autoplay=1&rel=0&modestbranding=1`;
+  function play() { if (pl.querySelector("iframe")) return; pl.innerHTML = `<iframe src="${src}" title="TUDAS gold live on YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; }
+  pl.addEventListener("click", play);
+  document.querySelectorAll("[data-play]").forEach(a => a.addEventListener("click", () => setTimeout(play, 900)));
+})();
+</script>
 <script type="module" src="scene_v2.js"></script>
 <script type="module" src="fx.js"></script>
 </body>
