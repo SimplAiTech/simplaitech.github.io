@@ -316,14 +316,14 @@ function frame() {
   for (const m of [mat, matRefl, mapMat, floorMat, sideMat]) m.uniforms.uTime.value = t;
   const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f), b = Math.min(4, a + 1);
   const look = { x: mouse.x * 0.42, y: mouse.y * 0.3 };
-  const intro = Math.min(1, t / 3.2);                    // око собирается из золотой пыли за 3,2 с
+  const intro = Math.min(1, 0.35 + t / 2.0);             // око видно сразу (35%), досборка за ~1,3 с
   const ph = t % 6.5, blink = ph > 6.2 ? Math.max(0.06, Math.abs(Math.cos((ph - 6.2) / 0.3 * Math.PI))) : 1;   // моргание
   for (let i = 0; i < N; i++) {
     sample(a, i, t, A, Ca, look, blink); sample(b, i, t, Bp, Cb, look, blink);
     if (intro < 1 && a === 0) {                          // из темноты: частицы слетаются с краёв к оку
       const k = Math.min(1, Math.max(0, intro * 1.5 - seed[i] * 0.5)), q = 1 - Math.pow(1 - k, 3), j3 = i * 3, D = SH[4].p;
       A[0] = D[j3] * 1.6 + (A[0] - D[j3] * 1.6) * q; A[1] = D[j3 + 1] * 2.5 + (A[1] - D[j3 + 1] * 2.5) * q; A[2] = D[j3 + 2] + 4 + (A[2] - D[j3 + 2] - 4) * q;
-      Ca[0] *= 0.25 + 0.75 * q; Ca[1] *= 0.25 + 0.75 * q; Ca[2] *= 0.25 + 0.75 * q;
+      Ca[0] *= 0.7 + 0.3 * q; Ca[1] *= 0.7 + 0.3 * q; Ca[2] *= 0.7 + 0.3 * q;
     }
     const j = i * 3, w = Math.sin(seed[i] * 50 + t * 0.8) * 0.015;
     pos[j] = A[0] + (Bp[0] - A[0]) * e + w; pos[j + 1] = A[1] + (Bp[1] - A[1]) * e + w; pos[j + 2] = A[2] + (Bp[2] - A[2]) * e;
@@ -350,14 +350,14 @@ function frame() {
   metal.position.copy(pts.position); metal.scale.copy(pts.scale); metal.rotation.copy(pts.rotation);
   metal.position.x += look.x * 0.15; metal.position.y += look.y * 0.1;
   rB.rotation.z = t * 0.08; seg.rotation.z = -t * 0.05; ticks.rotation.z = t * 0.03; rC.rotation.z = -t * 0.02;
-  const asm = Math.min(1, Math.max(0, (t - 0.9) / 2.6)), asmE = 1 - Math.pow(1 - asm, 3);       // сборка сейфа при загрузке
+  const asm = Math.min(1, 0.3 + t / 1.8), asmE = 1 - Math.pow(1 - asm, 3);       // сборка сейфа при загрузке
   const X = Math.max(1 - asmE, Math.min(1, stage * 2.4));                                     // рассыпание при прокрутке
   const Xe = X * X * (3 - 2 * X);
   for (const pc of pieces) { pc.m.position.set(Math.cos(pc.mid) * pc.d * Xe, Math.sin(pc.mid) * pc.d * Xe, pc.dz * Xe);
     pc.m.position.applyAxisAngle(new THREE.Vector3(0, 0, 1), -pc.mid + pc.mid);                // смещение в системе осколка
     pc.m.rotation.set(pc.sx * Xe, pc.sy * Xe, 0); }
   ticks.scale.setScalar(1 + Xe * 1.2);
-  for (const m of metalMats) m.opacity = Math.max(hero, stage < 0.45 ? 0.85 - stage : 0) * Math.min(1, t / 1.2); metal.visible = stage < 0.9; warm.intensity = 2.2 * hero;
+  for (const m of metalMats) m.opacity = Math.max(hero, stage < 0.45 ? 0.85 - stage : 0) * Math.min(1, 0.5 + t / 0.8); metal.visible = stage < 0.9; warm.intensity = 2.2 * hero;
   sideMat.uniforms.uOp.value = hero * 0.9; sideCandles.visible = !small || hero > 0.02;
   if (small) { sideCandles.position.y = 3.0; floor.visible = false; refl.visible = false; }
   for (const L of layers) { const o = Math.max(0, 1 - Math.abs(stage - L.stageAt) * 1.6); L.m.opacity = o; L.mesh.visible = o > 0.01; }
@@ -368,7 +368,7 @@ function frame() {
   const tgt = new THREE.Vector3(pts.position.x * fe, pts.position.y * fe, 0);
   camera.position.set(tgt.x, tgt.y, 10 - 8.6 * fe); camera.lookAt(tgt);
   flash.style.opacity = Math.max(0, 1 - Math.abs(stage - 0.5) * 4.5) * 0.9;
-  for (const L of layers) L.m.opacity *= Math.min(1, t / 2.2);
+  for (const L of layers) L.m.opacity *= Math.min(1, 0.55 + t / 1.5);
   composer.render();
   if (!reduce) requestAnimationFrame(frame);
 }
