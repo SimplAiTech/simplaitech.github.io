@@ -5,6 +5,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const small = innerWidth < 860;
 const weak = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
@@ -202,6 +203,38 @@ const map = new THREE.Points(mg, mapMat);
 map.position.set(small ? 0 : 1.2, small ? 3.2 : 1.3, -5); map.scale.setScalar(small ? 0.8 : 1.15);
 scene.add(map);
 
+// ---------- сталь: кольца «сейфа», деления, веко — настоящий металл с бликами (как на баннере) ----------
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; scene.environmentIntensity = 0.16;
+const steel = new THREE.MeshStandardMaterial({ color: 0x9a9da4, metalness: 1, roughness: 0.32, transparent: true });
+const amber = new THREE.MeshStandardMaterial({ color: 0xb85a10, emissive: 0x1c0800, metalness: 0.8, roughness: 0.35, transparent: true });
+const metal = new THREE.Group(); scene.add(metal);
+const warm = new THREE.PointLight(0xff8a20, 2.2, 7); warm.position.set(0, 0, 1.6); metal.add(warm);
+const ring = (r, tube, m, arc = Math.PI * 2) => new THREE.Mesh(new THREE.TorusGeometry(r, tube, 12, 160, arc), m);
+const rA = ring(1.52, 0.03, steel), rB = ring(1.8, 0.055, steel), rC = ring(2.62, 0.02, amber);
+metal.add(rA, rB, rC);
+const seg = new THREE.Group(); metal.add(seg);                       // сегментированное кольцо — как диск сейфа
+for (let k = 0; k < 8; k++) { const m = ring(2.18, 0.05, k % 2 ? steel : amber, Math.PI / 5); m.rotation.z = k * Math.PI / 4; seg.add(m); }
+const tickGeo = new THREE.BoxGeometry(0.022, 0.13, 0.04), ticks = new THREE.InstancedMesh(tickGeo, steel, 72), dm = new THREE.Object3D();
+for (let k = 0; k < 72; k++) { const a = k / 72 * Math.PI * 2; dm.position.set(Math.cos(a) * 1.96, Math.sin(a) * 1.96, 0); dm.rotation.z = a - Math.PI / 2;
+  dm.scale.y = k % 6 ? 1 : 1.9; dm.updateMatrix(); ticks.setMatrixAt(k, dm.matrix); }
+metal.add(ticks);
+for (const up of [1, -1]) {                                          // стальное веко
+  const pts3 = []; for (let k = 0; k <= 60; k++) { const t = -1 + k / 30; pts3.push(new THREE.Vector3(t * 3.3, up * 1.45 * Math.pow(Math.max(0, 1 - t * t), 0.75), 0)); }
+  metal.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts3), 120, 0.05, 10), steel));
+}
+const metalMats = [steel, amber];
+
+// ---------- оранжевые свечи по краям первого экрана (как на баннере) ----------
+const sN = small ? 2200 : 4200, sgeo = new THREE.BufferGeometry(), spos = new Float32Array(sN * 3), scol = new Float32Array(sN * 3), sse = new Float32Array(sN);
+{ const lo = Math.min(...candles.map(b => b[2])), hi = Math.max(...candles.map(b => b[1])), Yc = v => (v - lo) / (hi - lo) * 5 - 2.2;
+  for (let i = 0; i < sN; i++) { const side = i % 2 ? 1 : -1, c = Math.floor(Math.random() * 18), b = candles[side > 0 ? 30 + c : 17 - c];
+    const x = side * (6.2 + c * 0.2) + (Math.random() < 0.8 ? rnd(-0.05, 0.05) : 0);
+    const y = Math.random() < 0.8 ? rnd(Yc(Math.min(b[0], b[3])), Yc(Math.max(b[0], b[3])) + 0.02) : rnd(Yc(b[2]), Yc(b[1]));
+    spos.set([x, y, -2.5], i * 3); scol.set(mixc(FIRE, PALE, Math.random() * 0.4), i * 3); sse[i] = Math.random(); } }
+sgeo.setAttribute("position", new THREE.BufferAttribute(spos, 3)); sgeo.setAttribute("color", new THREE.BufferAttribute(scol, 3)); sgeo.setAttribute("seed", new THREE.BufferAttribute(sse, 1));
+const sideMat = pointsMat(false); const sideCandles = new THREE.Points(sgeo, sideMat); scene.add(sideCandles);
+
 // ---------- линия горизонта и мокрый пол ----------
 const fN = 2600, fg = new THREE.BufferGeometry(), fp = new Float32Array(fN * 3), fc = new Float32Array(fN * 3), fs = new Float32Array(fN);
 for (let i = 0; i < fN; i++) {
@@ -259,7 +292,7 @@ function sample(si, i, t, P, Cc, look, blink) {
 function frame() {
   const t = clock.getElapsedTime();
   stage += (target - stage) * 0.055;
-  for (const m of [mat, matRefl, mapMat, floorMat]) m.uniforms.uTime.value = t;
+  for (const m of [mat, matRefl, mapMat, floorMat, sideMat]) m.uniforms.uTime.value = t;
   const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f), b = Math.min(4, a + 1);
   const look = { x: mouse.x * 0.42, y: mouse.y * 0.3 };
   const ph = t % 6.5, blink = ph > 6.2 ? Math.max(0.06, Math.abs(Math.cos((ph - 6.2) / 0.3 * Math.PI))) : 1;   // моргание
@@ -273,7 +306,7 @@ function frame() {
   pts.rotation.y = Math.sin(t * 0.13) * 0.1 + mouse.x * 0.06; pts.rotation.x = mouse.y * 0.04;
   const sx = small ? 0 : stage < 0.5 ? 1.6 : (stage < 1.5 ? 3.0 * (1 - Math.abs(stage - 1)) : stage < 2.5 ? -3.3 * (1 - Math.abs(stage - 2)) : 0);
   pts.position.x += (sx - pts.position.x) * 0.07;
-  const sy = small ? (stage < 0.5 ? 3.2 : stage > 2.5 && stage < 3.5 ? 1.8 : 1.7) : (stage > 2.5 && stage < 3.5 ? 0.9 : 0);
+  const sy = small ? (stage < 0.5 ? 3.0 : stage > 2.5 && stage < 3.5 ? 1.8 : 1.7) : (stage > 2.5 && stage < 3.5 ? 0.9 : 0);
   pts.position.y += (sy - pts.position.y) * 0.07;
   const ms_ = stage < 0.5 ? 0.62 : stage < 1 ? 0.62 - 0.32 * (stage - 0.5) : stage < 2.5 ? 0.46 : 0.62;
   pts.scale.setScalar(small ? ms_ : 1);
@@ -286,6 +319,13 @@ function frame() {
   refl.matrix.copy(new THREE.Matrix4().makeTranslation(0, 2 * FLOOR, 0).multiply(new THREE.Matrix4().makeScale(1, -1, 1)).multiply(pts.matrix));
   for (const sp of smoke) { const u = sp.userData, k = ((t * u.sp + u.ph) % 1);
     sp.position.set(u.x0 + u.side * k * 1.2, u.y0 + k * 0.8, -1 + Math.sin(u.ph) * 1.5); sp.material.opacity = Math.sin(k * Math.PI) * u.base * (0.35 + hero * 0.65); sp.material.rotation = u.ph + t * 0.05; }
+  // металл следует за оком, механизм медленно вращается; виден только на первом экране
+  metal.position.copy(pts.position); metal.scale.copy(pts.scale); metal.rotation.copy(pts.rotation);
+  metal.position.x += look.x * 0.15; metal.position.y += look.y * 0.1;
+  rB.rotation.z = t * 0.08; seg.rotation.z = -t * 0.05; ticks.rotation.z = t * 0.03; rC.rotation.z = -t * 0.02;
+  for (const m of metalMats) m.opacity = hero; metal.visible = hero > 0.02; warm.intensity = 2.2 * hero;
+  sideMat.uniforms.uOp.value = hero * 0.9; sideCandles.visible = !small || hero > 0.02;
+  if (small) { sideCandles.position.y = 3.0; floor.visible = false; refl.visible = false; }
   composer.render();
   if (!reduce) requestAnimationFrame(frame);
 }
