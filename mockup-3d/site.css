@@ -15,7 +15,9 @@
   nav a { color:var(--muted); text-decoration:none; font-size:12px; letter-spacing:3px; text-transform:uppercase; }
   nav a:hover { color:var(--gold2); }
   .pill { border:1px solid var(--gold); color:var(--gold2) !important; padding:10px 18px; border-radius:40px; }
-  section { min-height:100vh; display:flex; align-items:center; padding:120px 44px; }
+  section { min-height:auto; display:flex; align-items:center; padding:clamp(70px, 9vh, 120px) 44px; }
+  .hero { min-height:min(100vh, 1000px); }
+  #s-tudas, #s-teleport { min-height:min(100vh, 860px); }
   .wrap { max-width:1280px; margin:0 auto; width:100%; }
   .label { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:5px; color:var(--gold); text-transform:uppercase; margin-bottom:26px; }
   .label .dot { display:inline-block; width:7px; height:7px; border-radius:4px; background:#e5484d; box-shadow:0 0 12px #e5484d; margin-right:10px; }
@@ -114,7 +116,7 @@
     .right { justify-content:flex-start; }
     .card-glass { padding:30px 24px; }
     .grid4 { grid-template-columns:1fr; }
-    #s-tudas, #s-teleport { min-height:175vh; align-items:flex-end; padding-bottom:60px; }
+    #s-tudas, #s-teleport { min-height:min(150vh, 1250px); align-items:flex-end; padding-bottom:60px; }
   }
 
 /* ===== внутренние страницы ===== */
@@ -123,7 +125,7 @@
 .crumbs { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:3px; color:var(--muted); margin-bottom:26px; }
 .crumbs a { color:var(--gold); text-decoration:none; }
 .lead2 { color:#b9b2a6; font-size:18px; line-height:1.85; max-width:640px; margin:26px 0 38px; }
-.sec { padding:120px 44px; min-height:auto; display:block; position:relative; }
+.sec { padding:clamp(60px, 8vh, 110px) 44px; min-height:auto; display:block; position:relative; }
 .sec .wrap { position:relative; z-index:2; }
 .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
 .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
@@ -145,7 +147,7 @@ table.log td { padding:12px 14px; border-bottom:1px solid rgba(245,154,27,.08); 
 .note { color:var(--muted); font-size:12px; line-height:1.7; margin-top:16px; }
 .shot { width:100%; border-radius:10px; display:block; box-shadow:0 30px 80px -30px rgba(245,140,20,.45); border:1px solid var(--line); }
 /* шаги TUDAS: текст слева, 3D-график справа (фиксированный) */
-.step { min-height:100vh; display:flex; align-items:center; padding:100px 44px; }
+.step { min-height:min(100vh, 900px); display:flex; align-items:center; padding:100px 44px; }
 .step .glass { max-width:470px; }
 .step .shot { margin-top:22px; }
 .step-n { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:64px; line-height:1; background:linear-gradient(180deg,#ffd38a,#e07a0c);
