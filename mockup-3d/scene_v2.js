@@ -159,6 +159,44 @@ function teleport(i, t, P, Cc) {
 }
 
 const SH = [shapeEye(), shapeChart(), null, shapeIngot(), shapeDust()];
+// живая цена золота: api.gold-api.com (бесплатно, без ключа, CORS *), опрос каждые 10 с
+let price = candles[candles.length - 1][3], prevPrice = price, flinch = 0, priceDir = 0, updAt = "";
+const priceEl = document.getElementById("px"), chgEl = document.getElementById("pxchg");
+async function pollPrice() {
+  try { const r = await (await fetch("https://api.gold-api.com/price/XAU", { cache: "no-store" })).json();
+    if (r && r.updatedAt) updAt = new Date(r.updatedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    if (r && r.price) { const np = +r.price; if (Math.abs(np - price) > 0.001) { priceDir = Math.sign(np - price); flinch = 1; prevPrice = price; price = np; renderPrice(true); } else renderPrice(false); } }
+  catch (e) { /* без сети остаётся последняя цена */ }
+}
+let shown = price;
+function renderPrice(changed) {
+  const from = shown, to = price, t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / 900), v = from + (to - from) * (1 - Math.pow(1 - k, 3)); shown = v;
+    priceEl.textContent = v.toFixed(2); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  if (changed) { priceEl.classList.remove("up", "dn"); void priceEl.offsetWidth; priceEl.classList.add(priceDir > 0 ? "up" : "dn"); }
+  chgEl.textContent = updAt ? "upd " + updAt : "";
+}
+renderPrice(false); pollPrice(); setInterval(pollPrice, 10000);
+
+// ---------- 4) гравировка слитка меняется по наведению на карточку продукта ----------
+const engr = []; for (let i = 0; i < N; i++) if (SH[3].k[i] === 2) engr.push(i);
+const engrTarget = new Float32Array(engr.length * 3);
+function setEngraving(word) {
+  const pts2 = sampleText(word, word.length > 6 ? 3.4 : 3.0, 0.8);
+  engr.forEach((i, n) => { const [x, z] = pts2[Math.floor(Math.random() * pts2.length)]; engrTarget.set([x, 0.72, -z * 1.4], n * 3); });
+}
+setEngraving("ARGUS");
+engr.forEach((i, n) => { SH[3].p.set(engrTarget.subarray(n * 3, n * 3 + 3), i * 3); });
+document.querySelectorAll("[data-engrave]").forEach(el => {
+  el.addEventListener("mouseenter", () => setEngraving(el.dataset.engrave));
+  el.addEventListener("mouseleave", () => setEngraving("ARGUS"));
+});
+
+// ---------- 3) живой сигнал Teleport: пакет долетает → в окне MT5 появляется сделка ----------
+const tradeEl = document.getElementById("trade");
+let lastPacket = -1;
+
 const geo = new THREE.BufferGeometry();
 const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
 pos.set(SH[0].p); col.set(SH[0].c);
@@ -303,16 +341,29 @@ function sample(si, i, t, P, Cc, look, blink) {
   if (si === 2) { teleport(i, t, P, Cc); return; }
   const S = SH[si]; P[0] = S.p[j]; P[1] = S.p[j + 1]; P[2] = S.p[j + 2]; Cc[0] = S.c[j]; Cc[1] = S.c[j + 1]; Cc[2] = S.c[j + 2];
   if (si === 0) { const k = S.k[i];
+    if (k === 2) P[0] *= 1 + flinch * 1.4;
     if (k === 1 || k === 2) { P[0] += look.x; P[1] += look.y; }
     if (k === 1 || k === 2) P[1] *= blink; else if (k === 3 && Math.abs(P[1]) < 1.7 && Math.hypot(P[0], P[1]) > 2.0) P[1] *= blink; }
   if (si === 3) {                                      // слиток медленно поворачивается
-    const a = -0.35 + Math.sin(t * 0.3) * 0.35 + mouse.x * 0.3, ca = Math.cos(a), sa = Math.sin(a), x = P[0], z = P[2];
+    const a = -0.35 + Math.sin(t * 0.3) * 0.2 + mouse.x * 0.75, ca = Math.cos(a), sa = Math.sin(a), x = P[0], z = P[2];
     P[0] = x * ca + z * sa; P[2] = -x * sa + z * ca;
-    const tl = 0.5, ct = Math.cos(tl), st = Math.sin(tl), y = P[1], z2 = P[2]; P[1] = y * ct - z2 * st; P[2] = y * st + z2 * ct; }
+    const tl = 0.5 - mouse.y * 0.35, ct = Math.cos(tl), st = Math.sin(tl), y = P[1], z2 = P[2]; P[1] = y * ct - z2 * st; P[2] = y * st + z2 * ct; }
 }
 function frame() {
   const t = clock.getElapsedTime();
   stage += (target - stage) * 0.055;
+  flinch *= 0.93;
+  for (let n = 0; n < engr.length; n++) { const j = engr[n] * 3, q = n * 3;
+    SH[3].p[j] += (engrTarget[q] - SH[3].p[j]) * 0.08; SH[3].p[j + 1] += (engrTarget[q + 1] - SH[3].p[j + 1]) * 0.08; SH[3].p[j + 2] += (engrTarget[q + 2] - SH[3].p[j + 2]) * 0.08; }
+  if (Math.abs(stage - 2) < 0.35) {
+    const pk = Math.floor(t * 0.18 * 5);
+    if (pk !== lastPacket && pk % 5 === 0) { lastPacket = pk;
+      const side = Math.random() < 0.5 ? "BUY" : "SELL", e0 = price, sl = side === "BUY" ? e0 - 6.5 : e0 + 6.5, tp = side === "BUY" ? e0 + 13 : e0 - 13;
+      tradeEl.innerHTML = `<b class="${side === "BUY" ? "up" : "dn"}">${side}</b> XAUUSD 0.10 @ ${e0.toFixed(2)}<br><span>SL ${sl.toFixed(2)} · TP ${tp.toFixed(2)}</span><em>copied from Telegram · 0.4 s</em>`;
+      tradeEl.classList.remove("show"); void tradeEl.offsetWidth; tradeEl.classList.add("show"); }
+    const w = new THREE.Vector3(1.95, 0.75, 0).applyMatrix4(pts.matrixWorld).project(camera);
+    tradeEl.style.left = ((w.x + 1) / 2 * innerWidth) + "px"; tradeEl.style.top = ((1 - w.y) / 2 * innerHeight) + "px"; tradeEl.style.opacity = "";
+  } else tradeEl.style.opacity = 0;
   for (const m of [mat, matRefl, mapMat, floorMat, sideMat]) m.uniforms.uTime.value = t;
   const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f), b = Math.min(4, a + 1);
   const look = { x: mouse.x * 0.42, y: mouse.y * 0.3 };

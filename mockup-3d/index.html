@@ -86,6 +86,34 @@
   .tile { position:relative; border-radius:0; transition:background .4s; }
   .tile:hover { background:rgba(30,20,10,.85); }
   @media (max-width: 860px) { .gcards { grid-template-columns:1fr; gap:18px; } .gimg { aspect-ratio:16/9; } }
+
+  .ticker { position:fixed; left:44px; bottom:22px; z-index:20; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:2px; color:var(--muted);
+    background:rgba(8,6,4,.7); border:1px solid var(--line); padding:9px 14px; border-radius:30px; backdrop-filter:blur(8px); }
+  .ticker .dot { display:inline-block; width:7px; height:7px; border-radius:4px; background:#3ddc84; box-shadow:0 0 10px #3ddc84; margin-right:8px; animation:pulse 1.6s infinite; }
+  .ticker b { color:#fff; font-weight:500; margin:0 6px; transition:color .3s; }
+  .ticker b.up { animation:flashUp 1.2s; } .ticker b.dn { animation:flashDn 1.2s; }
+  .ticker i { font-style:normal; } .up { color:#3ddc84; } .dn { color:#ff5a3c; }
+  @keyframes flashUp { 0% { color:#3ddc84; text-shadow:0 0 14px #3ddc84; } 100% { color:#fff; } }
+  @keyframes flashDn { 0% { color:#ff5a3c; text-shadow:0 0 14px #ff5a3c; } 100% { color:#fff; } }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .snd { position:fixed; right:22px; top:84px; z-index:20; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--muted);
+    background:rgba(8,6,4,.7); border:1px solid var(--line); padding:8px 12px; border-radius:30px; cursor:pointer; }
+  .snd.on { color:var(--gold2); border-color:var(--gold); box-shadow:0 0 18px rgba(245,154,27,.35); }
+  .trade { position:fixed; z-index:3; transform:translate(-100%, -120%); pointer-events:none; font-family:'IBM Plex Mono',monospace; font-size:12px; color:#fff;
+    background:rgba(10,8,6,.85); border:1px solid var(--gold); border-radius:8px; padding:10px 14px; line-height:1.7; box-shadow:0 0 30px rgba(245,140,20,.45); opacity:0; white-space:nowrap; }
+  .trade span { color:var(--muted); } .trade em { display:block; font-style:normal; font-size:10px; color:var(--gold); letter-spacing:1px; }
+  .trade.show { animation:tradeIn 4.5s forwards; }
+  @keyframes tradeIn { 0% { opacity:0; transform:translate(-100%, -80%) scale(.9); } 8% { opacity:1; transform:translate(-100%, -120%) scale(1); } 80% { opacity:1; } 100% { opacity:0; } }
+  .cur, .trail { display:none; }
+  html.xhair, html.xhair * { cursor:none !important; }
+  html.xhair .cur { display:block; position:fixed; left:-14px; top:-14px; width:28px; height:28px; z-index:50; pointer-events:none; transition:width .25s, height .25s, left .25s, top .25s; }
+  html.xhair .cur::before, html.xhair .cur::after { content:""; position:absolute; background:var(--gold2); box-shadow:0 0 8px var(--gold); }
+  html.xhair .cur::before { left:13px; top:0; width:2px; height:28px; } html.xhair .cur::after { top:13px; left:0; height:2px; width:28px; }
+  html.xhair .cur i { position:absolute; inset:6px; border:1px solid var(--gold); border-radius:50%; }
+  html.xhair .cur.hot { width:44px; height:44px; left:-22px; top:-22px; } html.xhair .cur.hot::before { left:21px; height:44px; } html.xhair .cur.hot::after { top:21px; width:44px; }
+  html.xhair .trail { display:block; position:fixed; left:-4px; top:-4px; width:8px; height:8px; border-radius:50%; z-index:49; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,190,90,.9), rgba(245,120,10,0)); }
+  @media (max-width: 860px) { .ticker { left:12px; bottom:12px; font-size:11px; } .snd { top:auto; bottom:12px; right:12px; } .stage-tag { display:none; } }
   .reveal { opacity:0; transform:translateY(40px); }
   .stage-tag { position:fixed; right:22px; bottom:20px; z-index:20; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); background:rgba(0,0,0,.6); padding:6px 10px; border:1px solid var(--line); }
   @media (max-width: 860px) {
@@ -105,6 +133,11 @@
 <div class="vignette"></div>
 <div id="flash" style="position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%, rgba(255,190,90,.95) 0%, rgba(245,120,10,.75) 35%, rgba(60,20,0,.0) 75%);"></div>
 <div class="stage-tag" id="stageTag">MOCKUP v2</div>
+<div class="ticker"><span class="dot"></span>XAUUSD <b id="px">—</b> <i id="pxchg"></i></div>
+<button id="snd" class="snd">SOUND OFF</button>
+<div id="trade" class="trade"></div>
+<div id="cur" class="cur"><i></i></div>
+<div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div>
 
 <nav>
   <div class="logo">ARGUS<small>BY SIMPLAI.TECH</small></div>
@@ -167,10 +200,10 @@
       <div class="label">The ARGUS family</div>
       <h2>One builder. <em>A full arsenal.</em></h2>
       <div class="grid4" style="margin-top:46vh">
-        <div class="tile"><div class="k">INDICATOR · MT5</div><div class="t">TUDAS by ARGUS</div><div class="d">Trend, structure, volume, exhaustion and strategy signals on one chart.</div><div class="p">$500</div></div>
-        <div class="tile"><div class="k">TELEGRAM COPIER · MT5</div><div class="t">Teleport by Argus</div><div class="d">Telegram signals to one MT5 account. Runs on MQL5 VPS.</div><div class="p">$89</div></div>
-        <div class="tile"><div class="k">TELEGRAM COPIER · WINDOWS</div><div class="t">Teleport PRO</div><div class="d">Several MT5 accounts at once, picture signals, channel backtest.</div><div class="p">COMING SOON</div></div>
-        <div class="tile"><div class="k">PLATFORM · MT5</div><div class="t">ARGUS V9</div><div class="d">Ten strategies, AI-filtered signals, multi-account execution.</div><div class="p">ARGUS</div></div>
+        <div class="tile" data-engrave="TUDAS"><div class="k">INDICATOR · MT5</div><div class="t">TUDAS by ARGUS</div><div class="d">Trend, structure, volume, exhaustion and strategy signals on one chart.</div><div class="p">$500</div></div>
+        <div class="tile" data-engrave="TELEPORT"><div class="k">TELEGRAM COPIER · MT5</div><div class="t">Teleport by Argus</div><div class="d">Telegram signals to one MT5 account. Runs on MQL5 VPS.</div><div class="p">$89</div></div>
+        <div class="tile" data-engrave="PRO"><div class="k">TELEGRAM COPIER · WINDOWS</div><div class="t">Teleport PRO</div><div class="d">Several MT5 accounts at once, picture signals, channel backtest.</div><div class="p">COMING SOON</div></div>
+        <div class="tile" data-engrave="ARGUS V9"><div class="k">PLATFORM · MT5</div><div class="t">ARGUS V9</div><div class="d">Ten strategies, AI-filtered signals, multi-account execution.</div><div class="p">ARGUS</div></div>
       </div>
     </div>
   </section>
@@ -210,5 +243,6 @@
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module" src="scene_v2.js"></script>
+<script type="module" src="fx.js"></script>
 </body>
 </html>
