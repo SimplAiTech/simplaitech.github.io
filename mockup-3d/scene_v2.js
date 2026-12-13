@@ -1,0 +1,239 @@
+// Макет v2: всё вокруг золота и ARGUS. Око ARGUS → настоящие свечи XAUUSD (TUDAS) → сигнал Telegram→MT5 (Teleport)
+// → золотой слиток с гравировкой ARGUS (семья продуктов) → золотая пыль (эфир, статьи). Свечение — UnrealBloomPass.
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+
+const small = innerWidth < 860;
+const weak = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const N = weak ? 5000 : small ? 11000 : 22000;
+const candles = (await (await fetch("candles.json")).json()).bars;   // [o,h,l,c] × 48, XAUUSD H4
+
+const canvas = document.getElementById("scene");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
+renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.setClearColor(0x050302, 1);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(48, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 0, 10);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), small ? 0.75 : 0.95, 0.5, 0.1);
+composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const rnd = (a, b) => a + Math.random() * (b - a);
+const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+const GOLD = [1.0, 0.6, 0.1], PALE = [1.0, 0.82, 0.45], DEEP = [0.85, 0.32, 0.03], RED = [0.7, 0.16, 0.05], DIM = [0.22, 0.11, 0.02], STEEL = [0.72, 0.74, 0.78], FIRE = [1.0, 0.45, 0.02];
+const mixc = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
+function mk() { return { p: new Float32Array(N * 3), c: new Float32Array(N * 3), k: new Uint8Array(N) }; }
+const put = (S, i, x, y, z, col, k = 0) => { S.p[i * 3] = x; S.p[i * 3 + 1] = y; S.p[i * 3 + 2] = z; S.c.set(col, i * 3); S.k[i] = k; };
+
+// ---------- 0. Око ARGUS ----------
+function shapeEye() {        // по его баннеру: огненная радужка, зрачок-щель, стальные кольца-«сейф», лучи по горизонтали
+  const S = mk();
+  for (let i = 0; i < N; i++) {
+    const r = Math.random();
+    if (r < 0.16) {                                   // стальное миндалевидное веко
+      const t = rnd(-1, 1), up = Math.random() < 0.5 ? 1 : -1, off = Math.random() < 0.6 ? 0 : 0.16;
+      put(S, i, t * (3.3 + off), up * (1.45 + off) * Math.pow(1 - t * t, 0.75) + gauss() * 0.015, 0, off ? GOLD : STEEL, 3);
+    } else if (r < 0.34) {                            // стальные кольца с делениями (как циферблат сейфа)
+      const ring = [1.55, 1.75, 2.15, 2.6][Math.floor(Math.random() * 4)], a = rnd(0, Math.PI * 2);
+      const tick = ring === 1.75 && Math.random() < 0.5, ta = Math.round(a / (Math.PI * 2) * 72) / 72 * Math.PI * 2;
+      const rr = tick ? ring + rnd(0, 0.12) : ring + gauss() * 0.01;
+      put(S, i, Math.cos(tick ? ta : a) * rr, Math.sin(tick ? ta : a) * rr, -0.1, ring > 2 ? mixc(DEEP, GOLD, 0.5) : STEEL, 3);
+    } else if (r < 0.78) {                            // огненная радужка: волокна от центра, ярче у зрачка
+      let x, y, rad, a;
+      do { a = rnd(0, Math.PI * 2); rad = 0.2 + Math.pow(Math.random(), 1.3) * 1.2; x = Math.cos(a + Math.sin(rad * 9 + a * 5) * 0.06) * rad; y = Math.sin(a + Math.sin(rad * 9 + a * 5) * 0.06) * rad; }
+      while (Math.abs(y) < 1.05 && Math.abs(x) < 0.21 * Math.pow(1 - (y / 1.05) ** 2, 0.9));   // щель пустая
+      const k = 1 - (rad - 0.2) / 1.2;
+      put(S, i, x, y, Math.sin(a * 14) * 0.04, mixc(DEEP, mixc(FIRE, [1, 0.9, 0.6], k * k), Math.min(1, k * 1.2 + 0.25)), 1);
+    } else if (r < 0.84) {                            // зрачок-щель: тёмный контур вертикальной щели
+      const t = rnd(-1, 1), side = Math.random() < 0.5 ? 1 : -1;
+      put(S, i, side * 0.23 * Math.pow(1 - t * t, 0.9), t * 1.05, 0.05, FIRE, 2);
+    } else if (r < 0.9) {                             // горизонтальные лучи света
+      const x = gauss() * 4.5, side = Math.random() < 0.5;
+      put(S, i, x, gauss() * 0.02, 0.1, mixc(FIRE, PALE, Math.random()), 4);
+    } else put(S, i, gauss() * 7, gauss() * 4, gauss() * 3 - 1, mixc(DIM, FIRE, Math.random() * 0.3), 0);
+  }
+  return S;
+}
+
+// ---------- 1. TUDAS: настоящие свечи XAUUSD H4 + EMA 20 ----------
+function shapeChart() {
+  const S = mk(), C = candles.length;
+  const lo = Math.min(...candles.map(b => b[2])), hi = Math.max(...candles.map(b => b[1]));
+  const Y = v => (v - lo) / (hi - lo) * 4.2 - 2.1, X = c => -3.8 + c * (7.6 / (C - 1)), bw = 7.6 / C * 0.32;
+  const ema = []; let e = candles[0][3]; for (const b of candles) { e += (b[3] - e) * (2 / 21); ema.push(e); }
+  for (let i = 0; i < N; i++) {
+    const r = Math.random();
+    if (r < 0.7) {
+      const c = Math.floor(Math.random() * C), [o, h, l, cl] = candles[c], up = cl >= o, col = up ? mixc(GOLD, PALE, Math.random() * 0.5) : RED;
+      if (Math.random() < 0.8) put(S, i, X(c) + rnd(-bw, bw), rnd(Y(Math.min(o, cl)), Y(Math.max(o, cl)) + 0.015), gauss() * 0.04, col, 1);
+      else put(S, i, X(c) + gauss() * 0.006, rnd(Y(l), Y(h)), 0, col, 1);
+    } else if (r < 0.9) {                             // EMA 20 — светящаяся линия
+      const f = Math.random() * (C - 1), c0 = Math.floor(f), k = f - c0;
+      put(S, i, X(f), Y(ema[c0] + (ema[Math.min(C - 1, c0 + 1)] - ema[c0]) * k) + gauss() * 0.01, 0.05, PALE, 2);
+    } else put(S, i, gauss() * 7, gauss() * 4, gauss() * 3 - 1.5, DIM, 0);
+  }
+  return S;
+}
+
+// ---------- 3. Слиток с гравировкой ARGUS ----------
+function sampleText(txt, w, h) {
+  const cv = document.createElement("canvas"); cv.width = 600; cv.height = 160; const g = cv.getContext("2d");
+  g.fillStyle = "#fff"; g.font = "600 120px 'Cormorant Garamond', serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(txt, 300, 86); const d = g.getImageData(0, 0, 600, 160).data, pts = [];
+  for (let y = 0; y < 160; y += 2) for (let x = 0; x < 600; x += 2) if (d[(y * 600 + x) * 4 + 3] > 128) pts.push([(x / 600 - 0.5) * w, -(y / 160 - 0.5) * h]);
+  return pts;
+}
+function shapeIngot() {
+  const S = mk(), text = sampleText("ARGUS", 3.0, 0.8);
+  const B = { w: 4.6, d: 2.2, top: 0.7 }, T = { w: 3.6, d: 1.4 };     // трапеция: низ шире верха
+  const V = (sx, sz, top) => top ? [sx * T.w / 2, B.top, sz * T.d / 2] : [sx * B.w / 2, -B.top, sz * B.d / 2];
+  const edges = [[[-1, -1, 1], [1, -1, 1]], [[1, -1, 1], [1, 1, 1]], [[1, 1, 1], [-1, 1, 1]], [[-1, 1, 1], [-1, -1, 1]],
+                 [[-1, -1, 0], [1, -1, 0]], [[1, -1, 0], [1, 1, 0]], [[1, 1, 0], [-1, 1, 0]], [[-1, 1, 0], [-1, -1, 0]],
+                 [[-1, -1, 1], [-1, -1, 0]], [[1, -1, 1], [1, -1, 0]], [[1, 1, 1], [1, 1, 0]], [[-1, 1, 1], [-1, 1, 0]]];
+  for (let i = 0; i < N; i++) {
+    const r = Math.random();
+    if (r < 0.3) {                                     // рёбра слитка
+      const [a, b] = edges[Math.floor(Math.random() * 12)], k = Math.random();
+      const A = V(a[0], a[1], a[2]), Bv = V(b[0], b[1], b[2]);
+      put(S, i, A[0] + (Bv[0] - A[0]) * k, A[1] + (Bv[1] - A[1]) * k, A[2] + (Bv[2] - A[2]) * k, PALE, 3);
+    } else if (r < 0.42) {                             // гравировка ARGUS на верхней грани
+      const [x, z] = text[Math.floor(Math.random() * text.length)];
+      put(S, i, x, B.top + 0.02, -z * 1.4, [0.9, 0.78, 0.5], 2);
+    } else if (r < 0.88) {                              // грани — «тело» слитка
+      const f = Math.random(), sx = rnd(-1, 1), sz = rnd(-1, 1);
+      let P;
+      if (f < 0.35) P = V(sx, sz, 1);
+      else { const k = Math.random(); const lo = V(sx, Math.sign(sz) || 1, 0), hi = V(sx, Math.sign(sz) || 1, 1); P = [lo[0] + (hi[0] - lo[0]) * k, lo[1] + (hi[1] - lo[1]) * k, lo[2] + (hi[2] - lo[2]) * k]; }
+      put(S, i, P[0], P[1], P[2], mixc(DEEP, GOLD, Math.random()), 1);
+    } else put(S, i, gauss() * 7, gauss() * 4, gauss() * 3 - 1.5, DIM, 0);
+  }
+  return S;
+}
+
+// ---------- 4. Золотая пыль ----------
+function shapeDust() {
+  const S = mk();
+  for (let i = 0; i < N; i++) { const a = rnd(0, Math.PI * 2), rad = Math.pow(Math.random(), 0.55) * 7;
+    put(S, i, Math.cos(a) * rad * 1.3, Math.sin(a) * rad * 0.3 - 0.6 + gauss() * 0.25, Math.sin(a) * rad * 0.7 - 3, mixc(DIM, GOLD, Math.random() * 0.6), 0); }
+  return S;
+}
+
+// ---------- 2. Teleport: сигнал летит по прямому каналу пакетами ----------
+const seed = new Float32Array(N), seed2 = new Float32Array(N), seed3 = new Float32Array(N); for (let i = 0; i < N; i++) { seed[i] = Math.random(); seed2[i] = Math.random(); seed3[i] = Math.random(); }
+const L = -2.9, R = 2.9;
+function teleport(i, t, P, Cc) {
+  const s = seed[i];
+  if (s < 0.14) {                                      // кольцо Telegram
+    const a = s * 450 + t * 0.4, rad = 0.78 + (s * 7 % 1) * 0.06; P[0] = L + Math.cos(a) * rad; P[1] = Math.sin(a) * rad; P[2] = 0; Cc.set(PALE); return; }
+  if (s < 0.19) {                                      // бумажный самолётик
+    const q = (s - 0.14) / 0.05, k = (s * 997) % 1, A = [L - 0.4, -0.02], Bp = [L + 0.42, 0.3], Cp = [L - 0.02, -0.34], D = [L + 0.05, 0.02];
+    const seg = q < 0.25 ? [A, Bp] : q < 0.5 ? [Bp, Cp] : q < 0.75 ? [Cp, D] : [D, Bp];
+    P[0] = seg[0][0] + (seg[1][0] - seg[0][0]) * k; P[1] = seg[0][1] + (seg[1][1] - seg[0][1]) * k; P[2] = 0; Cc.set(PALE); return; }
+  if (s < 0.36) {                                      // окно MT5 со свечами
+    const q = (s - 0.19) / 0.17, w = 1.7, h = 1.15;
+    if (q < 0.55) { const per = (q / 0.55) * 2 * (w + h); let x, y;
+      if (per < w) { x = -w / 2 + per; y = h / 2; } else if (per < w + h) { x = w / 2; y = h / 2 - (per - w); }
+      else if (per < 2 * w + h) { x = w / 2 - (per - w - h); y = -h / 2; } else { x = -w / 2; y = -h / 2 + (per - 2 * w - h); }
+      P[0] = R + x; P[1] = y; P[2] = 0; Cc.set(PALE); }
+    else { const c = Math.floor(((q - 0.55) / 0.45) * 8), k = (s * 991) % 1, b = candles[candles.length - 8 + c];
+      const lo = Math.min(...candles.slice(-8).map(x => x[2])), hi = Math.max(...candles.slice(-8).map(x => x[1]));
+      const yy = v => (v - lo) / (hi - lo) * 0.8 - 0.4, up = b[3] >= b[0];
+      P[0] = R - 0.6 + c * 0.17 + (k - 0.5) * 0.05; P[1] = yy(Math.min(b[0], b[3])) + (yy(Math.max(b[0], b[3])) - yy(Math.min(b[0], b[3]))) * ((s * 787) % 1); P[2] = 0; Cc.set(up ? GOLD : RED); }
+    return; }
+  if (s < 0.56) {                                      // канал: пакеты сигнала бегут слева направо
+    const lane = (s * 31.7) % 1, packet = Math.floor(lane * 5), u = ((packet / 5) + t * 0.18 + ((s * 97) % 1) * 0.14) % 1;
+    P[0] = (L + 0.9) + u * (R - L - 1.8); P[1] = (seed2[i] - 0.5) * 0.05; P[2] = (seed3[i] - 0.5) * 0.05;
+    Cc.set(mixc(GOLD, [1, 1, 1], Math.max(0, 1 - Math.abs(((s * 97) % 1) - 0.13) * 9))); return; }
+  P[0] = gauss() * 7; P[1] = gauss() * 4; P[2] = gauss() * 3 - 1.5; Cc.set(DIM);
+}
+
+const SH = [shapeEye(), shapeChart(), null, shapeIngot(), shapeDust()];
+const geo = new THREE.BufferGeometry();
+const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+pos.set(SH[0].p); col.set(SH[0].c);
+geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+geo.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
+const mat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, vertexColors: true,
+  uniforms: { uSize: { value: (small ? 1.9 : 2.2) * renderer.getPixelRatio() }, uTime: { value: 0 } },
+  vertexShader: `attribute float seed; uniform float uSize; uniform float uTime; varying vec3 vC; varying float vA;
+    void main(){ vC = color; vec4 mv = modelViewMatrix * vec4(position,1.0);
+      float tw = 0.7 + 0.3*sin(uTime*1.7 + seed*60.0); vA = tw;
+      gl_PointSize = uSize * (10.0 / -mv.z) * (0.55 + seed*0.9); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying vec3 vC; varying float vA;
+    void main(){ float d = length(gl_PointCoord - 0.5); if(d > 0.5) discard;
+      float a = pow(1.0 - d*2.0, 1.6); gl_FragColor = vec4(vC, a * 0.34 * vA); }`,
+});
+const pts = new THREE.Points(geo, mat);
+scene.add(pts);
+
+// ---------- прокрутка ----------
+const sections = [...document.querySelectorAll("[data-scene]")];
+let target = 0, stage = 0;
+function scrollStage() {
+  const mid = innerHeight * 0.5; let s = 0;
+  for (const el of sections) { const r = el.getBoundingClientRect(), sc = +el.dataset.scene;
+    if (r.top < mid) { const prev = s, k = Math.min(1, Math.max(0, (mid - r.top) / (innerHeight * 0.6))); s = prev + (sc - prev) * k; } }
+  return s;
+}
+addEventListener("scroll", () => { target = scrollStage(); }, { passive: true });
+const mouse = { x: 0, y: 0 };
+addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); });
+
+const names = ["eye", "XAUUSD H4", "signal", "ingot", "dust"];
+const tag = document.getElementById("stageTag");
+const clock = new THREE.Clock();
+const A = [0, 0, 0], Bp = [0, 0, 0], Ca = new Float32Array(3), Cb = new Float32Array(3);
+function sample(si, i, t, P, Cc, look, blink) {
+  const j = i * 3;
+  if (si === 2) { teleport(i, t, P, Cc); return; }
+  const S = SH[si]; P[0] = S.p[j]; P[1] = S.p[j + 1]; P[2] = S.p[j + 2]; Cc[0] = S.c[j]; Cc[1] = S.c[j + 1]; Cc[2] = S.c[j + 2];
+  if (si === 0) { const k = S.k[i];
+    if (k === 1 || k === 2) { P[0] += look.x; P[1] += look.y; }
+    if (k === 1 || k === 2) P[1] *= blink; else if (k === 3 && Math.abs(P[1]) < 1.7 && Math.hypot(P[0], P[1]) > 2.0) P[1] *= blink; }
+  if (si === 3) {                                      // слиток медленно поворачивается
+    const a = -0.35 + Math.sin(t * 0.3) * 0.35 + mouse.x * 0.3, ca = Math.cos(a), sa = Math.sin(a), x = P[0], z = P[2];
+    P[0] = x * ca + z * sa; P[2] = -x * sa + z * ca;
+    const tl = 0.5, ct = Math.cos(tl), st = Math.sin(tl), y = P[1], z2 = P[2]; P[1] = y * ct - z2 * st; P[2] = y * st + z2 * ct; }
+}
+function frame() {
+  const t = clock.getElapsedTime();
+  stage += (target - stage) * 0.055;
+  mat.uniforms.uTime.value = t;
+  const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f), b = Math.min(4, a + 1);
+  const look = { x: mouse.x * 0.42, y: mouse.y * 0.3 };
+  const ph = t % 6.5, blink = ph > 6.2 ? Math.max(0.06, Math.abs(Math.cos((ph - 6.2) / 0.3 * Math.PI))) : 1;   // моргание
+  for (let i = 0; i < N; i++) {
+    sample(a, i, t, A, Ca, look, blink); sample(b, i, t, Bp, Cb, look, blink);
+    const j = i * 3, w = Math.sin(seed[i] * 50 + t * 0.8) * 0.015;
+    pos[j] = A[0] + (Bp[0] - A[0]) * e + w; pos[j + 1] = A[1] + (Bp[1] - A[1]) * e + w; pos[j + 2] = A[2] + (Bp[2] - A[2]) * e;
+    col[j] = Ca[0] + (Cb[0] - Ca[0]) * e; col[j + 1] = Ca[1] + (Cb[1] - Ca[1]) * e; col[j + 2] = Ca[2] + (Cb[2] - Ca[2]) * e;
+  }
+  geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+  pts.rotation.y = Math.sin(t * 0.13) * 0.1 + mouse.x * 0.06; pts.rotation.x = mouse.y * 0.04;
+  const sx = small ? 0 : stage < 0.5 ? 1.6 : (stage < 1.5 ? 3.0 * (1 - Math.abs(stage - 1)) : stage < 2.5 ? -3.3 * (1 - Math.abs(stage - 2)) : 0);
+  pts.position.x += (sx - pts.position.x) * 0.07;
+  const sy = small ? (stage < 0.5 ? 3.2 : stage > 2.5 && stage < 3.5 ? 1.8 : 1.7) : (stage > 2.5 && stage < 3.5 ? 0.9 : 0);
+  pts.position.y += (sy - pts.position.y) * 0.07;
+  pts.scale.setScalar(small ? (stage < 0.5 ? 0.62 : 0.78) : 1);
+  tag.textContent = "MOCKUP v2 · scene: " + names[Math.round(stage)] + " · " + N + " particles";
+  composer.render();
+  if (!reduce) requestAnimationFrame(frame);
+}
+frame();
+addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); });
+window.__setStage = v => { target = stage = v; };
+
+gsap.registerPlugin(ScrollTrigger);
+gsap.from(".hh", { opacity: 0, y: 30, duration: 1, stagger: 0.12, delay: 0.3, ease: "power3.out" });
+document.querySelectorAll(".reveal").forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 80%" } }));

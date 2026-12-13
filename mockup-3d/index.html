@@ -9,9 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  :root { --black:#070707; --text:#efe9dc; --muted:#8f8a7e; --gold:#d4b46a; --gold2:#f1dca4; --line:rgba(212,180,106,.16); --glass:rgba(14,13,11,.55); }
+  :root { --black:#070707; --text:#efe9dc; --muted:#8f8a7e; --gold:#f59a1b; --gold2:#ffc566; --line:rgba(245,154,27,.18); --steel:#c9ccd2; --glass:rgba(14,13,11,.55); }
   * { box-sizing:border-box; margin:0; padding:0; }
-  html { background:var(--black); }
+  html { background:#050403; }
   body { color:var(--text); font-family:'DM Sans',sans-serif; overflow-x:hidden; }
   #scene { position:fixed; inset:0; width:100%; height:100%; z-index:0; display:block; }
   .vignette { position:fixed; inset:0; z-index:1; pointer-events:none;
@@ -32,7 +32,8 @@
   h1, h2 { font-family:'Cormorant Garamond',serif; font-weight:300; line-height:.98; letter-spacing:-1px; }
   h1 { font-size:clamp(52px,7.2vw,118px); }
   h2 { font-size:clamp(40px,5vw,78px); }
-  em, .g { font-style:italic; background:linear-gradient(100deg,var(--gold),var(--gold2) 50%,var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  h1, h2 { background:linear-gradient(180deg,#f4f5f7 0%,#b9bcc3 55%,#8d9097 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  em, .g { font-style:italic; background:linear-gradient(100deg,#e07a0c,var(--gold2) 50%,#e07a0c); -webkit-background-clip:text; background-clip:text; color:transparent; }
   p.lead { color:var(--muted); font-size:18px; line-height:1.8; max-width:540px; margin:28px 0 40px; }
   .btns { display:flex; gap:14px; flex-wrap:wrap; }
   .btn { display:inline-block; padding:16px 30px; font-size:12px; letter-spacing:3px; text-transform:uppercase; text-decoration:none; border-radius:40px; }
@@ -78,7 +79,7 @@
 <body>
 <canvas id="scene"></canvas>
 <div class="vignette"></div>
-<div class="stage-tag" id="stageTag">MOCKUP · scene: eye</div>
+<div class="stage-tag" id="stageTag">MOCKUP v2</div>
 
 <nav>
   <div class="logo">ARGUS<small>BY SIMPLAI.TECH</small></div>
@@ -135,8 +136,21 @@
     </div>
   </section>
 
+  <!-- 4. Семья продуктов: золотой слиток с гравировкой ARGUS -->
+  <section id="s-family" data-scene="3">
+    <div class="wrap">
+      <div class="label">The ARGUS family</div>
+      <h2>One builder. <em>A full arsenal.</em></h2>
+      <div class="grid4" style="margin-top:46vh">
+        <div class="tile"><div class="k">INDICATOR · MT5</div><div class="t">TUDAS by ARGUS</div><div class="d">Trend, structure, volume, exhaustion and strategy signals on one chart.</div><div class="p">$500</div></div>
+        <div class="tile"><div class="k">TELEGRAM COPIER · MT5</div><div class="t">Teleport by Argus</div><div class="d">Telegram signals to one MT5 account. Runs on MQL5 VPS.</div><div class="p">$89</div></div>
+        <div class="tile"><div class="k">TELEGRAM COPIER · WINDOWS</div><div class="t">Teleport PRO</div><div class="d">Several MT5 accounts at once, picture signals, channel backtest.</div><div class="p">COMING SOON</div></div>
+        <div class="tile"><div class="k">PLATFORM · MT5</div><div class="t">ARGUS V9</div><div class="d">Ten strategies, AI-filtered signals, multi-account execution.</div><div class="p">ARGUS</div></div>
+      </div>
+    </div>
+  </section>
   <!-- 4. Эфир -->
-  <section id="s-live" data-scene="3">
+  <section id="s-live" data-scene="4">
     <div class="wrap center reveal">
       <div class="label"><span class="dot"></span>Live on YouTube</div>
       <h2>Every weekday, <em>8:20 a.m. New York.</em></h2>
@@ -146,20 +160,8 @@
   </section>
 
   <!-- 5. Семья продуктов + статьи -->
-  <section id="s-family" data-scene="3">
-    <div class="wrap reveal">
-      <div class="label">The ARGUS family</div>
-      <h2>One builder. <em>A full arsenal.</em></h2>
-      <div class="grid4">
-        <div class="tile"><div class="k">INDICATOR · MT5</div><div class="t">TUDAS by ARGUS</div><div class="d">Trend, structure, volume, exhaustion and strategy signals on one chart.</div><div class="p">$500</div></div>
-        <div class="tile"><div class="k">TELEGRAM COPIER · MT5</div><div class="t">Teleport by Argus</div><div class="d">Telegram signals to one MT5 account. Runs on MQL5 VPS.</div><div class="p">$89</div></div>
-        <div class="tile"><div class="k">TELEGRAM COPIER · WINDOWS</div><div class="t">Teleport PRO</div><div class="d">Several MT5 accounts at once, picture signals, channel backtest.</div><div class="p">COMING SOON</div></div>
-        <div class="tile"><div class="k">PLATFORM · MT5</div><div class="t">ARGUS V9</div><div class="d">Ten strategies, AI-filtered signals, multi-account execution.</div><div class="p">ARGUS</div></div>
-      </div>
-    </div>
-  </section>
 
-  <section id="s-guides" data-scene="3">
+  <section id="s-guides" data-scene="4">
     <div class="wrap reveal">
       <div class="label">Guides</div>
       <h2>Learn the tools, <em>read the market.</em></h2>
@@ -176,198 +178,7 @@
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
-<script type="module">
-import * as THREE from "./vendor/three.module.js";
-
-// ---------- уровень устройства: число частиц ----------
-const small = innerWidth < 860;
-const weak = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const N = weak ? 4000 : small ? 9000 : 18000;
-
-const canvas = document.getElementById("scene");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false });
-renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 1.5 : 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.setClearColor(0x070707, 1);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
-camera.position.set(0, 0, 9);
-
-// ---------- формы (цели для частиц) ----------
-const rnd = (a, b) => a + Math.random() * (b - a);
-const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
-
-function shapeEye() {          // око ARGUS: контур миндаля + радужка-кольца + зрачок
-  const p = new Float32Array(N * 3), kind = new Float32Array(N);
-  for (let i = 0; i < N; i++) {
-    const r = Math.random(); let x, y, z = gauss() * 0.15, k = 0;
-    if (r < 0.28) {            // контур века
-      const t = rnd(-1, 1), up = Math.random() < 0.5 ? 1 : -1;
-      x = t * 3.6; y = up * 1.55 * Math.pow(1 - t * t, 0.9) + gauss() * 0.05;
-    } else if (r < 0.85) {     // радужка: лучи от зрачка
-      const a = rnd(0, Math.PI * 2), rad = 0.55 + Math.pow(Math.random(), 0.7) * 0.85;
-      x = Math.cos(a) * rad; y = Math.sin(a) * rad; z += Math.sin(a * 24) * 0.08; k = 1;
-    } else if (r < 0.93) {     // зрачок
-      const a = rnd(0, Math.PI * 2), rad = Math.sqrt(Math.random()) * 0.42;
-      x = Math.cos(a) * rad; y = Math.sin(a) * rad; k = 2;
-    } else {                   // пыль вокруг
-      x = gauss() * 6; y = gauss() * 3.5; z = gauss() * 3;
-    }
-    p.set([x, y, z], i * 3); kind[i] = k;
-  }
-  return { p, kind };
-}
-
-function shapeChart() {        // свечной график + лента EMA (TUDAS)
-  const p = new Float32Array(N * 3);
-  const C = 34, closes = []; let v = 0;
-  for (let c = 0; c < C; c++) { v += Math.sin(c * 0.45) * 0.28 + 0.09 + gauss() * 0.12; closes.push(v); }
-  const mn = Math.min(...closes), mx = Math.max(...closes);
-  const ny = c => (closes[c] - mn) / (mx - mn) * 3.6 - 1.8;
-  for (let i = 0; i < N; i++) {
-    const r = Math.random(); let x, y, z = gauss() * 0.12;
-    if (r < 0.62) {            // тела и тени свечей
-      const c = Math.floor(Math.random() * C), o = c ? ny(c - 1) : ny(c) - 0.1, cl = ny(c);
-      x = -4.2 + c * (8.4 / C);
-      if (Math.random() < 0.75) { x += rnd(-0.07, 0.07); y = rnd(Math.min(o, cl), Math.max(o, cl) + 0.02); }
-      else { y = rnd(Math.min(o, cl) - 0.25, Math.max(o, cl) + 0.25); }
-    } else if (r < 0.92) {     // три линии EMA
-      const t = Math.random(), f = t * (C - 1), c0 = Math.floor(f), lag = [0.6, 1.4, 2.4][Math.floor(Math.random() * 3)];
-      const base = ny(Math.max(0, Math.min(C - 1, Math.round(f - lag * 2))));
-      x = -4.2 + t * 8.4; y = base - lag * 0.18 + gauss() * 0.02;
-    } else { x = gauss() * 6; y = gauss() * 3.5; z = gauss() * 3; }
-    p.set([x, y, z], i * 3);
-  }
-  return p;
-}
-
-function shapeField() {        // спокойное золотое поле-туманность (эфир, продукты, статьи)
-  const p = new Float32Array(N * 3);
-  for (let i = 0; i < N; i++) {
-    const a = rnd(0, Math.PI * 2), rad = Math.pow(Math.random(), 0.6) * 6.5;
-    p.set([Math.cos(a) * rad * 1.3, Math.sin(a) * rad * 0.35 + gauss() * 0.3 - 0.4, Math.sin(a) * rad * 0.8 - 2], i * 3);
-  }
-  return p;
-}
-
-const eye = shapeEye();
-const T0 = eye.p, T1 = shapeChart(), T3 = shapeField();
-// T2 (Teleport) — поток: считается в кадре (частицы летят из узла Telegram в узел MT5)
-const seed = new Float32Array(N); for (let i = 0; i < N; i++) seed[i] = Math.random();
-
-const geo = new THREE.BufferGeometry();
-const pos = new Float32Array(N * 3); pos.set(T0);
-geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-geo.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
-const mat = new THREE.ShaderMaterial({
-  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-  uniforms: { uSize: { value: (small ? 2.2 : 2.6) * renderer.getPixelRatio() }, uTime: { value: 0 } },
-  vertexShader: `
-    attribute float seed; uniform float uSize; uniform float uTime; varying float vS;
-    void main(){ vS = seed; vec4 mv = modelViewMatrix * vec4(position,1.0);
-      float tw = 0.75 + 0.25*sin(uTime*2.0 + seed*40.0);
-      gl_PointSize = uSize * tw * (9.0 / -mv.z) * (0.6 + seed);
-      gl_Position = projectionMatrix * mv; }`,
-  fragmentShader: `
-    varying float vS;
-    void main(){ float d = length(gl_PointCoord - 0.5); if(d > 0.5) discard;
-      float a = smoothstep(0.5, 0.0, d);
-      vec3 gold = mix(vec3(0.83,0.66,0.32), vec3(1.0,0.93,0.74), vS);
-      gl_FragColor = vec4(gold, a * 0.75); }`,
-});
-const pts = new THREE.Points(geo, mat);
-scene.add(pts);
-
-// ---------- прокрутка → какая сцена ----------
-const sections = [...document.querySelectorAll("[data-scene]")];
-let target = 0, stage = 0;
-function scrollStage() {
-  const mid = innerHeight * 0.5; let s = 0;
-  for (const el of sections) {
-    const r = el.getBoundingClientRect(); const sc = +el.dataset.scene;
-    if (r.top < mid) {
-      const prev = s; s = sc;
-      const k = Math.min(1, Math.max(0, (mid - r.top) / (innerHeight * 0.6)));
-      s = prev + (sc - prev) * k;
-    }
-  }
-  return s;
-}
-addEventListener("scroll", () => { target = scrollStage(); }, { passive: true });
-
-const mouse = { x: 0, y: 0 };
-addEventListener("pointermove", e => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = -(e.clientY / innerHeight * 2 - 1); });
-
-const names = ["eye", "chart", "teleport", "field"];
-const tag = document.getElementById("stageTag");
-const clock = new THREE.Clock();
-const tmp = [0, 0, 0];
-
-function teleportPoint(i, t, out) {   // узлы: Telegram слева (кольцо + «самолётик»), MT5 справа (рамка окна терминала), поток-дуга между ними
-  const s = seed[i], L = -2.7, R = 2.7;
-  if (s < 0.16) { const a = s * 400 + t * 0.5, r = 0.75 + (s * 7 % 1) * 0.08; out[0] = L + Math.cos(a) * r; out[1] = Math.sin(a) * r; out[2] = 0; return; }
-  if (s < 0.21) { const q = (s - 0.16) / 0.05, k = (s * 997) % 1;          // треугольник-самолётик внутри кольца
-    const A = [L - 0.38, -0.05], B = [L + 0.42, 0.3], C = [L - 0.05, -0.32];
-    const P = q < 0.34 ? [A, B] : q < 0.67 ? [B, C] : [C, A];
-    out[0] = P[0][0] + (P[1][0] - P[0][0]) * k; out[1] = P[0][1] + (P[1][1] - P[0][1]) * k; out[2] = 0; return; }
-  if (s < 0.36) { const q = (s - 0.21) / 0.15, w = 1.5, h = 1.05;           // рамка окна MT5 + свечи внутри
-    if (q < 0.7) { const per = (q / 0.7) * 2 * (w + h); let x, y;
-      if (per < w) { x = -w / 2 + per; y = h / 2; } else if (per < w + h) { x = w / 2; y = h / 2 - (per - w); }
-      else if (per < 2 * w + h) { x = w / 2 - (per - w - h); y = -h / 2; } else { x = -w / 2; y = -h / 2 + (per - 2 * w - h); }
-      out[0] = R + x; out[1] = y; out[2] = 0; }
-    else { const c = Math.floor(((q - 0.7) / 0.3) * 7), k = (s * 991) % 1; out[0] = R - 0.55 + c * 0.18; out[1] = Math.sin(c * 1.3) * 0.18 - 0.1 + (k - 0.5) * 0.28; out[2] = 0; }
-    return; }
-  const u = ((s * 13.7) + t * 0.22) % 1;             // позиция вдоль луча, движется во времени
-  const spread = 0.05 + 0.22 * Math.sin(Math.PI * u);
-  out[0] = (L + 0.8) + u * (R - L - 1.6);
-  out[1] = Math.sin(Math.PI * u) * 0.9 + Math.sin(s * 900) * spread;
-  out[2] = Math.cos(s * 700) * spread;
-}
-
-function frame() {
-  const t = clock.getElapsedTime();
-  stage += (target - stage) * 0.06;
-  mat.uniforms.uTime.value = t;
-  const a = Math.floor(stage), f = stage - a, e = f * f * (3 - 2 * f);
-  const look = { x: mouse.x * 0.35, y: mouse.y * 0.25 };
-  for (let i = 0; i < N; i++) {
-    const j = i * 3;
-    const get = (sIdx, o) => {
-      if (sIdx <= 0) { o[0] = T0[j]; o[1] = T0[j + 1]; o[2] = T0[j + 2];
-        if (eye.kind[i] === 2) { o[0] += look.x; o[1] += look.y; }         // зрачок смотрит на курсор
-        else if (eye.kind[i] === 1) { o[0] += look.x * 0.55; o[1] += look.y * 0.55; }
-        return o; }
-      if (sIdx === 1) { o[0] = T1[j]; o[1] = T1[j + 1]; o[2] = T1[j + 2]; return o; }
-      if (sIdx === 2) { teleportPoint(i, t, o); return o; }
-      o[0] = T3[j]; o[1] = T3[j + 1]; o[2] = T3[j + 2]; return o;
-    };
-    const A = get(a, [0, 0, 0]), B = get(Math.min(3, a + 1), tmp);
-    const w = Math.sin(seed[i] * 50 + t) * 0.02;
-    pos[j] = A[0] + (B[0] - A[0]) * e + w;
-    pos[j + 1] = A[1] + (B[1] - A[1]) * e + w;
-    pos[j + 2] = A[2] + (B[2] - A[2]) * e;
-  }
-  geo.attributes.position.needsUpdate = true;
-  pts.rotation.y = Math.sin(t * 0.15) * 0.12 + mouse.x * 0.08;
-  pts.rotation.x = mouse.y * 0.05;
-  // на телефоне и сбоку от карточек сдвигаем сцену, чтобы текст читался
-  const shift = small ? 0 : (stage > 0.5 && stage < 1.5 ? 2.2 * (1 - Math.abs(stage - 1)) : stage > 1.5 && stage < 2.5 ? -2.9 * (1 - Math.abs(stage - 2)) : 0);
-  pts.position.x += (shift - pts.position.x) * 0.08;
-  pts.position.y += ((small ? (stage < 0.5 ? 3.1 : 1.6) : 0) - pts.position.y) * 0.08;
-  if (small) pts.scale.setScalar(stage < 0.5 ? 0.62 : 0.8);
-  tag.textContent = "MOCKUP · scene: " + names[Math.round(stage)] + " · " + N + " particles";
-  renderer.render(scene, camera);
-  if (!reduce) requestAnimationFrame(frame);
-}
-frame();
-addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-
-// ---------- появление текста ----------
-gsap.registerPlugin(ScrollTrigger);
-gsap.from(".hh", { opacity: 0, y: 30, duration: 1, stagger: 0.12, delay: 0.3, ease: "power3.out" });
-document.querySelectorAll(".reveal").forEach(el => gsap.to(el, { opacity: 1, y: 0, duration: 1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 80%" } }));
-window.__setStage = v => { target = stage = v; };   // для снимков макета
-</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="module" src="scene_v2.js"></script>
 </body>
 </html>
