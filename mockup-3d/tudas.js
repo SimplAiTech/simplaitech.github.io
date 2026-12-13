@@ -60,10 +60,10 @@ OH.forEach((o, r) => { const y = -3.6 - r * 0.16; bars.forEach((b, i) => { const
 layer("overheat", oh);
 
 // ---------- панель модулей (как кнопки индикатора) ----------
-const MODS = [["ema", "EMA Ribbon"], ["channel", "Price Channel"], ["zones", "S/R Zones"], ["vp", "Volume Profile"], ["ha", "Heikin Ashi"],
+const MODS = [["ema", "EMA Ribbon"], ["channel", "Price Channel"], ["zones", "S/R Zones"], ["vp", "Volume Profile"],
               ["div", "Divergence"], ["flow", "Money Flow"], ["whales", "Whales"], ["overheat", "Overheat Scale"]];
 const STEP = { 1: ["ema", "channel"], 2: ["ema", "channel", "zones", "vp"], 3: ["ema", "zones", "flow", "whales"], 4: ["ema", "zones", "div", "whales", "overheat"],
-               5: ["ema", "channel", "zones", "vp", "div", "flow", "whales", "overheat"], 6: ["ema", "channel", "zones", "vp", "div", "flow", "whales", "overheat", "ha"] };
+               5: ["ema", "channel", "zones", "vp", "div", "flow", "whales", "overheat"], 6: ["ema", "channel", "zones", "vp", "div", "flow", "whales", "overheat"] };
 const panel = document.createElement("div"); panel.className = "modpanel";
 panel.innerHTML = `<div class="mp-h"><span>TUDAS MODULES</span><button class="mp-all">ALL</button><button class="mp-none">NONE</button></div>` +
   MODS.map(([k, n]) => `<button class="mp-b" data-k="${k}"><i></i>${n}</button>`).join("") + `<div class="mp-n">Click to switch modules on and off — like the panel in MetaTrader 5.</div>`;
