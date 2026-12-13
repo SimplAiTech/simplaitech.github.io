@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>TUDAS by ARGUS — Gold (XAUUSD) Indicator for MetaTrader 5</title><meta name="description" content="TUDAS by ARGUS: one MT5 indicator for gold — trend ribbon, support and resistance zones, volume profile, whale volume, divergence and overheat scale." />
+<link rel="icon" href="../argus.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../site.css" />
+</head>
+<body data-root="../" data-bg="hero_bg.jpg" data-bg-aspect="2.3328125">
+<canvas id="scene"></canvas><div class="vignette"></div>
+<nav><a class="logo" href="../index.html" style="text-decoration:none">ARGUS<small>BY SIMPLAI.TECH</small></a><ul><li><a href="../tudas/" class="on">TUDAS</a></li><li><a href="../index.html#s-teleport">Teleport</a></li><li><a href="../index.html#s-live">Live</a></li><li><a href="../products/">Products</a></li><li><a href="../learn/">Guides</a></li><li><a href="../argus/">ARGUS</a></li></ul><a class="pill" href="https://www.mql5.com/en/market/product/209817" target="_blank" rel="noopener">Try TUDAS free</a></nav>
+<div class="ticker"><span class="dot"></span>XAUUSD <b id="px">—</b> <i id="pxchg"></i></div>
+<button id="snd" class="snd">SOUND OFF</button>
+<div id="cur" class="cur"><i></i></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div>
+<main>
+
+  <section class="page-hero" data-step="0"><div class="wrap">
+    <div class="crumbs hh"><a href="../index.html">ARGUS</a> / TUDAS</div>
+    <div class="label hh">The indicator · MetaTrader 5</div>
+    <h1 class="hh">TUDAS by ARGUS.<br><em>One Chart. Zero Noise.</em></h1>
+    <p class="lead2 hh">The same all-seeing idea as ARGUS, built for traders who press the button themselves. TUDAS puts trend, structure, volume, exhaustion and strategy signals on a single MetaTrader 5 chart. Built and calibrated on gold (XAUUSD), and used live on stream every weekday.</p>
+    <div class="btns hh"><a class="btn solid" href="https://www.mql5.com/en/market/product/209817" target="_blank" rel="noopener">Try the free demo</a><a class="btn line" href="https://www.mql5.com/en/market/product/197448" target="_blank" rel="noopener">Buy · $500</a></div>
+    <div class="mono hh">SCROLL — the chart on the right switches its modules on one by one</div>
+  </div></section>
+  <div id="charttag" class="chart-tag"></div>
+
+  <section class="step" data-step="1"><div class="wrap"><div class="glass reveal">
+    <div class="step-n">01</div><div class="kk">TREND</div><h3>Macro direction</h3><p>EMA ribbon and price channel show who controls the market before you look for an entry.</p><div class="legend-chips"><i>EMA 20 · 50 · 100 · 200</i><i>green / red clouds</i><i>price channel</i></div>
+    <img class="shot" src="../img/site/tudas-macro.jpg" alt="Pillar I: macro direction — EMA ribbon and price channel" loading="lazy" /></div></div></section>
+  <section class="step" data-step="2"><div class="wrap"><div class="glass reveal">
+    <div class="step-n">02</div><div class="kk">STRUCTURE</div><h3>Where price reacts</h3><p>Support and resistance zones from thousands of bars of history, plus the volume profile and its point of control.</p><div class="legend-chips"><i>STRONG / WEAK zones</i><i>volume profile</i><i>POC</i></div>
+    <img class="shot" src="../img/site/tudas-structure.jpg" alt="Pillar II: market structure — zones and volume profile" loading="lazy" /></div></div></section>
+  <section class="step" data-step="3"><div class="wrap"><div class="glass reveal">
+    <div class="step-n">03</div><div class="kk">FLOW</div><h3>Money flow &amp; whales</h3><p>Money flow and whale activity in a subwindow: is the move backed by real volume or not.</p><div class="legend-chips"><i>whale bars</i><i>money flow</i></div>
+    <img class="shot" src="../img/site/tudas-flow.jpg" alt="Pillar III: momentum and money flow — whales" loading="lazy" /></div></div></section>
+  <section class="step" data-step="4"><div class="wrap"><div class="glass reveal">
+    <div class="step-n">04</div><div class="kk">EXHAUSTION</div><h3>Overheat &amp; divergences</h3><p>An overheat scale and divergence circles mark the moments when a move is running out of fuel.</p><div class="legend-chips"><i>6 oscillator strips</i><i>divergence circles · 3–11</i></div>
+    <img class="shot" src="../img/site/tudas-exhaustion.jpg" alt="Exhaustion engine — overheat scale and divergences" loading="lazy" /></div></div></section>
+  <section class="step" data-step="5"><div class="wrap"><div class="glass reveal">
+    <div class="step-n">05</div><div class="kk">SIGNALS</div><h3>Strategy engine</h3><p>Rule-based strategy signals with entry, stop loss and take profit drawn on the chart, plus a signal log.</p><div class="stats" style="grid-template-columns:1fr 1fr;margin:20px 0 0"><div class="stat"><b>178</b><span>SIGNALS</span></div><div class="stat"><b>48%</b><span>WIN RATE</span></div><div class="stat"><b>1.40</b><span>PROFIT FACTOR</span></div><div class="stat"><b>+$487</b><span>NET · 0.01 LOT</span></div></div><p class="note">Stream hours, Nov 09 – Nov 25, 2026. Indicator signals at a fixed 0.01 lot, not account results.</p>
+    <img class="shot" src="../img/site/tudas-strategies.jpg" alt="Strategy engine — entry, stop loss and take profit on every signal" loading="lazy" /></div></div></section>
+  <section class="step" data-step="6"><div class="wrap"><div class="glass reveal">
+    <div class="step-n">06</div><div class="kk">CONTROL</div><h3>One-click modules</h3><p>Every module switches on and off from the panel. One chart instead of five windows of indicators.</p>
+    <img class="shot" src="../img/site/tudas-noise.jpg" alt="Filtering market noise — candle signals and Heikin Ashi" loading="lazy" /></div></div></section>
+  <section class="sec"><div class="wrap center reveal">
+    <div class="label">How a trade reads</div>
+    <h2>Direction, level, fuel, trigger. <em>You make the call.</em></h2>
+    <p class="lead2" style="margin-left:auto;margin-right:auto">TUDAS does not trade for you. It lines up the reasons for a trade in one place, so the decision takes seconds instead of a screen full of windows. Download the free demo and run it in the MetaTrader 5 strategy tester on any gold history before you decide.</p>
+    <div class="btns" style="justify-content:center"><a class="btn solid" href="https://www.mql5.com/en/market/product/209817" target="_blank" rel="noopener">Try the free demo</a><a class="btn line" href="https://www.mql5.com/en/market/product/197448" target="_blank" rel="noopener">Buy · $500</a></div>
+  </div></section>
+  <section class="sec"><div class="wrap reveal">
+    <div class="label">From the indicator's live log</div>
+    <h2>What TUDAS signalled <em>during stream hours.</em></h2>
+    <p class="lead2">Every signal TUDAS printed on gold between 8:20 and 11:30 a.m. New York time, Nov 09 – Nov 25, 2026. Nothing removed.</p>
+    <div class="stats"><div class="stat"><b>178</b><span>SIGNALS</span></div><div class="stat"><b>48%</b><span>WIN RATE</span></div><div class="stat"><b>1.40</b><span>PROFIT FACTOR</span></div><div class="stat"><b>+$487</b><span>NET · 0.01 LOT</span></div></div>
+    <div class="glass" style="padding:10px 10px 4px;overflow-x:auto"><table class="log"><tr><th>TIME (NY)</th><th>SIDE</th><th>ENTRY</th><th>STOP</th><th>EXIT</th><th>0.01 LOT</th></tr><tr><td>Nov 25 · 09:58</td><td class="dn">SELL</td><td>3467.76</td><td>3485.66</td><td>3485.66</td><td class="dn">−$17.90</td></tr><tr><td>Nov 25 · 09:58</td><td class="dn">SELL</td><td>3467.76</td><td>3485.66</td><td>3440.92</td><td class="up">+$26.84</td></tr><tr><td>Nov 25 · 09:58</td><td class="dn">SELL</td><td>3467.76</td><td>3485.66</td><td>3452.10</td><td class="up">+$15.66</td></tr><tr><td>Nov 25 · 09:45</td><td class="dn">SELL</td><td>3463.83</td><td>3499.62</td><td>3499.62</td><td class="dn">−$35.79</td></tr><tr><td>Nov 25 · 09:45</td><td class="dn">SELL</td><td>3460.10</td><td>3478.00</td><td>3478.00</td><td class="dn">−$17.90</td></tr><tr><td>Nov 25 · 09:45</td><td class="dn">SELL</td><td>3460.07</td><td>3477.97</td><td>3433.23</td><td class="up">+$26.84</td></tr><tr><td>Nov 25 · 09:28</td><td class="dn">SELL</td><td>3471.25</td><td>3488.43</td><td>3445.47</td><td class="up">+$25.78</td></tr><tr><td>Nov 25 · 09:00</td><td class="dn">SELL</td><td>3476.84</td><td>3541.71</td><td>3541.71</td><td class="dn">−$64.87</td></tr></table></div>
+    <p class="note">Indicator signals at a fixed 0.01 lot, not account results. Updated 2026-12-02 13:03. Trading involves risk; past results do not guarantee future results.</p>
+  </div></section>
+  <section class="sec"><div class="wrap grid2 reveal">
+    <div><div class="label"><span class="dot"></span>Live every weekday</div><h2>Watch it trade gold. <em>In real time.</em></h2>
+      <p class="lead2">Every weekday from 8:20 a.m. New York time, Yevhen trades XAUUSD live on YouTube with TUDAS on the chart: every entry, every stop, every exit as it happens. No edits, no replays.</p>
+      <div class="btns"><a class="btn solid" href="https://www.youtube.com/@tudasgold" target="_blank" rel="noopener">Join the stream</a><a class="btn line" href="https://t.me/+_ktABNUeWCY2YmEx" target="_blank" rel="noopener">Free gold signals on Telegram</a></div></div>
+    <div class="live-box" style="background:linear-gradient(rgba(7,7,7,.25),rgba(7,7,7,.6)), url(../live_bg.jpg) center/cover;margin:0" style="margin:0"><div class="play">▶</div></div>
+  </div></section>
+  <section class="sec"><div class="wrap glass reveal" style="max-width:900px">
+    <div class="kk">BROKER</div><h3>The broker I trade gold with</h3><p>I run TUDAS live on IC Markets (Raw spread account). This is my affiliate link — opening an account through it supports the channel at no extra cost to you.</p>
+    <div class="btns" style="margin-top:22px"><a class="btn line" href="https://ic.com/?camp=94842" target="_blank" rel="noopener sponsored">Open IC Markets account</a></div>
+    <p class="note">Trading CFDs involves significant risk of loss. Not financial advice.</p>
+  </div></section>
+</main>
+<footer class="site">
+  <div><div class="logo">ARGUS<small>BY SIMPLAI.TECH</small></div><p style="margin-top:16px;max-width:320px;line-height:1.7">Gold traded live with TUDAS on the chart. Indicators, Expert Advisors and tools for MetaTrader 5.</p></div>
+  <div><div class="h">Products</div><a href="../tudas/">TUDAS by ARGUS</a><a href="../products/">Teleport by Argus</a><a href="../products/">All products</a><a href="../argus/">ARGUS V9</a></div>
+  <div><div class="h">Learn</div><a href="../learn/">Guides</a><a href="https://www.youtube.com/@tudasgold" target="_blank" rel="noopener">YouTube · live gold</a><a href="https://t.me/+_ktABNUeWCY2YmEx" target="_blank" rel="noopener">Telegram · free signals</a></div>
+  <div><div class="h">Contact</div><a href="mailto:yevhen.hladchenko1@gmail.com">Email</a><a href="https://www.mql5.com/en/users/yevhenhladchenko/seller" target="_blank" rel="noopener">MQL5</a><a href="https://www.linkedin.com/in/yevhen-hladchenko-8aa625247/" target="_blank" rel="noopener">LinkedIn</a></div>
+</footer>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.js","three/addons/":"../vendor/jsm/"}}</script>
+<script type="module" src="../sub.js"></script><script type="module" src="../tudas.js"></script><script type="module" src="../fx.js"></script>
+</body></html>
