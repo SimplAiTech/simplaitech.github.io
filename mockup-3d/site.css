@@ -192,7 +192,7 @@ table.log td { padding:12px 14px; border-bottom:1px solid rgba(245,154,27,.08); 
 .argus-old .reveal, .argus-old .reveal-left, .argus-old .reveal-right { opacity:1 !important; transform:none !important; }
 .argus-old [style*="background: var(--black)"], .argus-old [style*="background:var(--black)"] { background:rgba(8,6,4,.82) !important; backdrop-filter:blur(10px); }
 .argus-old nav, .argus-old footer, .argus-old #contact { display:none !important; }
-footer.site { position:relative; z-index:2; border-top:1px solid var(--line); padding:50px 44px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:30px; color:var(--muted); font-size:13px; background:#050403; }
+footer.site { position:relative; z-index:2; border-top:1px solid var(--line); padding:50px 44px; display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:30px; color:var(--muted); font-size:13px; background:#050403; }
 footer.site a { display:block; color:var(--muted); text-decoration:none; margin:8px 0; } footer.site a:hover { color:var(--gold2); }
 footer.site .h { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--gold); margin-bottom:12px; }
 nav ul a.on { color:var(--gold2); }
