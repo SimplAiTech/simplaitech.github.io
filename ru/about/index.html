@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>О нас — ARGUS by Simplai.tech</title><meta content="Кто делает ARGUS и TUDAS и по каким правилам создаётся каждый продукт." name="description"/>
+<link href="../../argus.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=DM+Sans:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../../site.css" rel="stylesheet"/>
+<style>
+  .doc-wrap { max-width:1240px; margin:0 auto; padding:140px 32px 60px; display:grid; grid-template-columns:250px 1fr; gap:50px; position:relative; z-index:2; }
+  .doc-wrap::before { content:""; position:absolute; z-index:-1; top:60px; bottom:0; left:250px; right:-40px; pointer-events:none;
+    background:radial-gradient(120% 70% at 50% 18%, rgba(6,5,4,.86) 0%, rgba(6,5,4,.78) 55%, rgba(6,5,4,.55) 100%); filter:blur(18px); }
+  .doc .tag, .doc p, .doc li, .doc td, .crumbs { text-shadow:0 0 14px rgba(0,0,0,.9), 0 1px 2px rgba(0,0,0,.9); }
+  .doc-side::before { content:""; position:absolute; inset:-20px -10px; z-index:-1; background:rgba(6,5,4,.6); filter:blur(16px); }
+  .doc-side { position:sticky; top:96px; align-self:start; max-height:calc(100vh - 120px); overflow:auto; padding-right:6px; }
+  .doc-side .g { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--gold); margin:18px 0 8px; }
+  .doc-side a { display:block; color:var(--muted); text-decoration:none; font-size:14px; padding:6px 10px; border-left:1px solid var(--line); }
+  .doc-side a:hover, .doc-side a.on { color:var(--gold2); border-left-color:var(--gold); background:rgba(245,154,27,.06); }
+  .doc h1 { font-size:clamp(40px,4.6vw,64px); } .doc .tag { color:#b9b2a6; font-size:19px; line-height:1.75; margin:18px 0 30px; max-width:760px; }
+  .doc h2 { font-size:clamp(28px,3vw,38px); margin:44px 0 14px; }
+  .doc p, .doc li { color:#d8d1c3; font-size:16.5px; line-height:1.85; } .doc ul { padding-left:0; list-style:none; }
+  .doc li { position:relative; padding:10px 0 10px 26px; border-bottom:1px solid rgba(245,154,27,.08); }
+  .doc li::before { content:""; position:absolute; left:4px; top:21px; width:8px; height:8px; transform:rotate(45deg); background:linear-gradient(135deg,#ffd38a,#e07a0c); box-shadow:0 0 8px rgba(245,154,27,.6); }
+  .doc .frame { width:100%; display:block; border-radius:10px; margin:8px 0 10px; box-shadow:0 40px 90px -40px rgba(245,140,20,.55); }
+  .doc .cap { font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:1px; color:var(--muted); margin-bottom:10px; }
+  .doc .tipbox { margin-top:34px; } .relgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+  .rel { display:block; text-decoration:none; color:var(--text); } .rel h3 { font-size:22px; } .rel p { font-size:13px; }
+  .pn { display:flex; justify-content:space-between; gap:16px; margin-top:44px; } .pn a { flex:1; text-decoration:none; color:var(--text); }
+  .hubgrid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:26px; }
+  .hubgrid .gcard .gimg { aspect-ratio:16/9; background-position:center; }
+  .qa { border-bottom:1px solid rgba(245,154,27,.12); } .qa summary { cursor:pointer; list-style:none; padding:20px 40px 20px 0; position:relative; font-family:'Cormorant Garamond',serif; font-size:24px; color:#eee6d6; }
+  .qa summary::-webkit-details-marker { display:none; } .qa summary::after { content:"+"; position:absolute; right:6px; top:16px; color:var(--gold); font-size:26px; transition:transform .3s; }
+  .qa[open] summary::after { transform:rotate(45deg); } .qa p { padding:0 0 20px; }
+  .terms { display:grid; grid-template-columns:1fr 1fr; gap:14px; } .term h3 { font-size:24px; } .term a { color:var(--gold2); font-size:12px; font-family:'IBM Plex Mono',monospace; letter-spacing:2px; text-decoration:none; }
+  .steps { counter-reset:s; } .stepbox { display:grid; grid-template-columns:70px 1fr; gap:18px; margin-bottom:16px; align-items:start; }
+  .stepbox .n { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:54px; line-height:1; background:linear-gradient(180deg,#ffd38a,#e07a0c); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  table.cmp { width:100%; border-collapse:collapse; font-size:14px; } table.cmp th { text-align:left; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); font-weight:400; padding:12px; border-bottom:1px solid var(--line); }
+  table.cmp td { padding:14px 12px; border-bottom:1px solid rgba(245,154,27,.08); color:#ddd6c8; vertical-align:top; } table.cmp td b { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; color:#fff; }
+  .log-item { display:grid; grid-template-columns:140px 1fr; gap:20px; padding:18px 0; border-bottom:1px solid rgba(245,154,27,.1); } .log-item time { font-family:'IBM Plex Mono',monospace; color:var(--gold); font-size:13px; }
+  @media (max-width:900px) { .doc-wrap::before { left:-20px; right:-20px; } .doc-wrap { grid-template-columns:1fr; padding:110px 20px 40px; } .doc-side { display:none; } .relgrid, .hubgrid, .terms { grid-template-columns:1fr; } .log-item { grid-template-columns:1fr; gap:6px; } }
+</style>
+<style data-langs="1">nav ul{gap:clamp(16px,1.9vw,34px)}nav ul a{letter-spacing:clamp(1.6px,.2vw,3px)}nav details.langs{position:relative;margin:0 16px 0 18px;font-family:'IBM Plex Mono',monospace}nav details.langs summary{list-style:none;cursor:pointer;font-size:11px;letter-spacing:2px;color:#ffd38a;border:1px solid rgba(245,154,27,.35);border-radius:40px;padding:8px 12px 8px 14px;white-space:nowrap}nav details.langs summary::-webkit-details-marker{display:none}nav details.langs summary::after{content:' ▾';color:#8b8478}nav details.langs[open] summary,nav details.langs summary:hover{border-color:#f59a1b}nav details.langs .lm{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;background:rgba(10,8,6,.96);border:1px solid rgba(245,154,27,.3);border-radius:12px;padding:6px;box-shadow:0 20px 50px -10px rgba(0,0,0,.8);backdrop-filter:blur(8px)}nav details.langs .lm a{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:8px;font-size:12px;letter-spacing:1px;text-transform:none;color:#d8d1c3}nav details.langs .lm a b{font-weight:400;color:#8b8478;font-size:10px;letter-spacing:2px}nav details.langs .lm a:hover{background:rgba(245,154,27,.1);color:#ffd38a}nav details.langs .lm a.on{color:#ffd38a}@media(max-width:1180px){nav ul{gap:14px}nav ul a{letter-spacing:1.4px;font-size:11px}}@media(max-width:900px){nav details.langs{margin:0 10px 0 auto}}</style><link href="https://argus.gold/about/" hreflang="en" rel="alternate"/><link href="https://argus.gold/ru/about/" hreflang="ru" rel="alternate"/><link href="https://argus.gold/es/about/" hreflang="es" rel="alternate"/><link href="https://argus.gold/fr/about/" hreflang="fr" rel="alternate"/><link href="https://argus.gold/about/" hreflang="x-default" rel="alternate"/><link rel="canonical" href="https://argus.gold/ru/about/" />
+<meta property="og:url" content="https://argus.gold/ru/about/" />
+</head>
+<body data-bg="hero_bg.jpg" data-bg-aspect="2.3328125" data-root="../../">
+<canvas id="scene"></canvas><div class="vignette"></div>
+<nav><a class="logo" href="../index.html" style="text-decoration:none">ARGUS<small>BY SIMPLAI.TECH</small></a><ul><li><a href="../tudas/">TUDAS</a></li><li><a href="../index.html#s-teleport">Teleport</a></li><li><a href="../gold/">Золото</a></li><li><a href="../index.html#s-live">Эфир</a></li><li><a href="../products/">Продукты</a></li><li><a class="on" href="../docs/">Справка</a></li><li><a href="../learn/">Статьи</a></li><li><a href="../argus/">ARGUS</a></li></ul><details class="langs"><summary>RU</summary><div class="lm"><a href="../../about/" hreflang="en" lang="en">English<b>EN</b></a><a class="on" href="../../ru/about/" hreflang="ru" lang="ru">Русский<b>RU</b></a><a href="../../es/about/" hreflang="es" lang="es">Español<b>ES</b></a><a href="../../fr/about/" hreflang="fr" lang="fr">Français<b>FR</b></a></div></details><a class="pill" href="https://www.mql5.com/en/market/product/209817" rel="noopener" target="_blank">TUDAS бесплатно</a></nav>
+<div class="ticker"><span class="dot"></span>XAUUSD <b id="px">—</b> <i id="pxchg"></i></div>
+<button class="snd" id="snd">ЗВУК ВЫКЛ</button>
+<div class="cur" id="cur"><i></i></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div>
+<main>
+<div class="doc-wrap"><aside class="doc-side"><div class="g">СТАРТ</div><a href="../docs/">Документация</a><a href="../start/">Быстрый старт</a><a href="../faq/">FAQ</a><a href="../glossary/">Глоссарий</a><div class="g">ОСНОВНОЙ ГРАФИК</div><a href="../docs/ema-ribbon/">Лента EMA</a><a href="../docs/price-channel/">Ценовой канал</a><a href="../docs/sr-zones/">Зоны S/R</a><a href="../docs/volume-profile/">Профиль объёма</a><a href="../docs/candle-signals/">Точки давления, Pump и Dump</a><a href="../docs/divergence/">Дивергенция</a><a href="../docs/heat-map/">Тепловая карта ликвидности</a><a href="../docs/high-low/">Метки H / L</a><div class="g">ПОДОКНО</div><a href="../docs/money-flow/">Денежный поток</a><a href="../docs/trend-ribbon/">Лента тренда</a><a href="../docs/impulse/">Импульс</a><a href="../docs/whales/">Киты</a><a href="../docs/overheat-scale/">Шкала перегрева</a><a href="../docs/volume-delta/">Дельта объёма</a></aside><div class="doc"><div class="crumbs hh"><a href="../index.html">ARGUS</a> / О нас</div><div class="label hh">О нас</div><h1 class="hh">Один разработчик. <em>Золото в прямом эфире.</em></h1><p class="tag hh">ARGUS и TUDAS создаёт и использует один и тот же человек.</p><p class="reveal">Я Евгений, разработчик ARGUS и TUDAS. Каждый будний день я торгую XAUUSD в прямом эфире со своим индикатором для MetaTrader 5: каждый вход, стоп и выход в реальном времени.</p>
+<h2 class="reveal">Назван в честь стоглазого великана</h2><p class="reveal">В греческой мифологии Аргус Панопт — «всевидящий» — великан со ста глазами, поставленный стеречь без отдыха. ARGUS переносит эту идею в торговый софт: следить за каждым движением рынка, проверять сигнал, исполнять дисциплинированно.</p>
+<h2 class="reveal">Что я делаю</h2><ul class="reveal"><li>TUDAS by ARGUS — индикатор по золоту для MetaTrader 5.</li><li>Teleport by Argus — копировщик из Telegram в MT5, который состоит из одного советника (Expert Advisor).</li><li>ARGUS V9 — автономный мультистратегический советник.</li><li>Советники, исследовательский софт, исходный код и разработка под заказ для MT5.</li></ul>
+<h2 class="reveal">Правила для всего</h2><p class="reveal">Одна ясная идея, стоп-лосс в каждой сделке, никакого мартингейла, никакой сетки. Результаты публикуются как есть, включая убыточные сделки.</p>
+<h2 class="reveal">Контакты</h2><p class="reveal">Почта <a href="mailto:yevhen.hladchenko1@gmail.com" style="color:var(--gold2)">yevhen.hladchenko1@gmail.com</a> · <a href="https://www.mql5.com/en/users/yevhenhladchenko" rel="noopener" style="color:var(--gold2)" target="_blank">MQL5</a> · <a href="https://www.linkedin.com/in/yevhen-hladchenko-8aa625247/" rel="noopener" style="color:var(--gold2)" target="_blank">LinkedIn</a> · <a href="https://www.youtube.com/@tudasgold" rel="noopener" style="color:var(--gold2)" target="_blank">YouTube</a></p></div></div>
+</main>
+<footer class="site">
+<div><div class="logo">ARGUS<small>BY SIMPLAI.TECH</small></div><p style="margin-top:16px;max-width:320px;line-height:1.7">Золото в прямом эфире с TUDAS на графике. Индикаторы, советники и инструменты для MetaTrader 5.</p></div>
+<div><div class="h">Продукты</div><a href="../tudas/">TUDAS by ARGUS</a><a href="../products/">Teleport by Argus</a><a href="../products/">Все продукты</a><a href="../argus/">ARGUS V9</a></div>
+<div><div class="h">Обучение</div><a href="../docs/">Документация</a><a href="../start/">Быстрый старт</a><a href="../faq/">FAQ</a><a href="../glossary/">Глоссарий</a><a href="../learn/">Руководства</a><a href="../concepts/">Понятия</a><a href="../questions/">Вопросы</a><a href="https://www.youtube.com/@tudasgold" rel="noopener" target="_blank">YouTube · золото в эфире</a><a href="https://t.me/+_ktABNUeWCY2YmEx" rel="noopener" target="_blank">Telegram · бесплатные сигналы</a></div>
+<div><div class="h">Золото</div><a href="../gold/">Золото сегодня</a><a href="../calendar/">Экономический календарь</a><a href="../tools/">Калькуляторы</a><a href="../tools/sessions/">Торговые сессии</a></div>
+<div><div class="h">Компания</div><a href="../about/">О нас</a><a href="../compare/">Сравнить продукты</a><a href="../changelog/">История версий</a><a href="../risk/">Раскрытие рисков</a><a href="../privacy/">Конфиденциальность</a><a href="mailto:yevhen.hladchenko1@gmail.com">Почта</a><a href="https://www.mql5.com/en/users/yevhenhladchenko/seller" rel="noopener" target="_blank">MQL5</a><a href="https://www.linkedin.com/in/yevhen-hladchenko-8aa625247/" rel="noopener" target="_blank">LinkedIn</a></div>
+</footer>
+<script src="../../vendor/gsap.min.js"></script><script src="../../vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/jsm/"}}</script>
+<script src="../../sub.js" type="module"></script><script src="../../fx.js" type="module"></script>
+<script data-langs="1">document.addEventListener('click',function(e){document.querySelectorAll('details.langs[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});</script></body></html>

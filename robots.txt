@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /mockup-3d/
 
 # AI search crawlers — explicitly allowed
 User-agent: GPTBot
@@ -39,4 +38,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://simplaitech.github.io/sitemap.xml
+Sitemap: https://argus.gold/sitemap.xml

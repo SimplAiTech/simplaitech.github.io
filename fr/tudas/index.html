@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>TUDAS by ARGUS — indicateur pour l'or (XAUUSD) sur MetaTrader 5</title><meta content="TUDAS by ARGUS : un indicateur MT5 pour l'or — ruban de tendance, zones de support et de résistance, profil de volume, volume des baleines, divergence et échelle de surchauffe." name="description"/>
+<link href="../../argus.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=DM+Sans:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../../site.css" rel="stylesheet"/>
+<style data-langs="1">nav ul{gap:clamp(16px,1.9vw,34px)}nav ul a{letter-spacing:clamp(1.6px,.2vw,3px)}nav details.langs{position:relative;margin:0 16px 0 18px;font-family:'IBM Plex Mono',monospace}nav details.langs summary{list-style:none;cursor:pointer;font-size:11px;letter-spacing:2px;color:#ffd38a;border:1px solid rgba(245,154,27,.35);border-radius:40px;padding:8px 12px 8px 14px;white-space:nowrap}nav details.langs summary::-webkit-details-marker{display:none}nav details.langs summary::after{content:' ▾';color:#8b8478}nav details.langs[open] summary,nav details.langs summary:hover{border-color:#f59a1b}nav details.langs .lm{position:absolute;right:0;top:calc(100% + 8px);min-width:150px;background:rgba(10,8,6,.96);border:1px solid rgba(245,154,27,.3);border-radius:12px;padding:6px;box-shadow:0 20px 50px -10px rgba(0,0,0,.8);backdrop-filter:blur(8px)}nav details.langs .lm a{display:flex;justify-content:space-between;gap:14px;padding:9px 12px;border-radius:8px;font-size:12px;letter-spacing:1px;text-transform:none;color:#d8d1c3}nav details.langs .lm a b{font-weight:400;color:#8b8478;font-size:10px;letter-spacing:2px}nav details.langs .lm a:hover{background:rgba(245,154,27,.1);color:#ffd38a}nav details.langs .lm a.on{color:#ffd38a}@media(max-width:1180px){nav ul{gap:14px}nav ul a{letter-spacing:1.4px;font-size:11px}}@media(max-width:900px){nav details.langs{margin:0 10px 0 auto}}</style><link href="https://argus.gold/tudas/" hreflang="en" rel="alternate"/><link href="https://argus.gold/ru/tudas/" hreflang="ru" rel="alternate"/><link href="https://argus.gold/es/tudas/" hreflang="es" rel="alternate"/><link href="https://argus.gold/fr/tudas/" hreflang="fr" rel="alternate"/><link href="https://argus.gold/tudas/" hreflang="x-default" rel="alternate"/><link rel="canonical" href="https://argus.gold/fr/tudas/" />
+<meta property="og:url" content="https://argus.gold/fr/tudas/" />
+</head>
+<body data-bg="hero_bg.jpg" data-bg-aspect="2.3328125" data-root="../../">
+<canvas id="scene"></canvas><div class="vignette"></div>
+<nav><a class="logo" href="../index.html" style="text-decoration:none">ARGUS<small>PAR SIMPLAI.TECH</small></a><ul><li><a class="on" href="../tudas/">TUDAS</a></li><li><a href="../index.html#s-teleport">Teleport</a></li><li><a href="../gold/">Or</a></li><li><a href="../index.html#s-live">En direct</a></li><li><a href="../products/">Produits</a></li><li><a href="../docs/">Docs</a></li><li><a href="../learn/">Guides</a></li><li><a href="../argus/">ARGUS</a></li></ul><details class="langs"><summary>FR</summary><div class="lm"><a href="../../tudas/" hreflang="en" lang="en">English<b>EN</b></a><a href="../../ru/tudas/" hreflang="ru" lang="ru">Русский<b>RU</b></a><a href="../../es/tudas/" hreflang="es" lang="es">Español<b>ES</b></a><a class="on" href="../../fr/tudas/" hreflang="fr" lang="fr">Français<b>FR</b></a></div></details><a class="pill" href="https://www.mql5.com/en/market/product/209817" rel="noopener" target="_blank">TUDAS gratuit</a></nav>
+<div class="ticker"><span class="dot"></span>XAUUSD <b id="px">—</b> <i id="pxchg"></i></div>
+<button class="snd" id="snd">SON COUPÉ</button>
+<div class="cur" id="cur"><i></i></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div>
+<main>
+<section class="page-hero" data-step="0"><div class="wrap">
+<div class="crumbs hh"><a href="../index.html">ARGUS</a> / TUDAS</div>
+<div class="label hh">L'indicateur · MetaTrader 5</div>
+<h1 class="hh">TUDAS by ARGUS.<br/><em>Un graphique. Zéro bruit.</em></h1>
+<p class="lead2 hh">La même idée du regard qui voit tout qu'ARGUS, conçue pour les traders qui appuient eux-mêmes sur le bouton. TUDAS met sur un seul graphique MetaTrader 5 les signaux de tendance, de structure, de volume, de liquidité et d'épuisement. Construit et calibré sur l'or (XAUUSD), et utilisé en direct à l'antenne chaque jour de semaine.</p>
+<div class="btns hh"><a class="btn solid" href="https://www.mql5.com/en/market/product/209817" rel="noopener" target="_blank">Essayer la démo gratuite</a><a class="btn line" href="https://www.mql5.com/en/market/product/197448" rel="noopener" target="_blank">Acheter · 500 $</a></div>
+<div class="mono hh">DÉFILEZ — le graphique de démonstration à droite ajoute les modules un par un</div>
+</div></section>
+<div class="chart-tag" id="charttag"></div>
+<section class="step" data-step="1"><div class="wrap"><div class="glass reveal">
+<div class="step-n">01</div><div class="kk">TENDANCE</div><h3>Direction de fond</h3><p>Le ruban d'EMA et le canal de prix montrent qui contrôle le marché avant même que vous cherchiez une entrée.</p><div class="legend-chips"><i>EMA 20 · 50 · 100 · 200</i><i>nuages verts / rouges</i><i>canal de prix</i></div>
+<img alt="Pilier I : direction de fond — ruban d'EMA et canal de prix" class="shot" loading="lazy" src="../../img/docs/mod-ema-ribbon.jpg"/></div></div></section>
+<section class="step" data-step="2"><div class="wrap"><div class="glass reveal">
+<div class="step-n">02</div><div class="kk">STRUCTURE</div><h3>Là où le prix réagit</h3><p>Des zones de support et de résistance issues de milliers de barres d'historique, plus le profil de volume et son point de contrôle.</p><div class="legend-chips"><i>zones STRONG / WEAK</i><i>profil de volume</i><i>POC</i></div>
+<img alt="Pilier II : structure du marché — zones et profil de volume" class="shot" loading="lazy" src="../../img/docs/mod-sr-zones.jpg"/></div></div></section>
+<section class="step" data-step="3"><div class="wrap"><div class="glass reveal">
+<div class="step-n">03</div><div class="kk">FLUX</div><h3>Flux monétaire et baleines</h3><p>Flux monétaire et activité des baleines dans une sous-fenêtre : le mouvement est-il soutenu par un vrai volume ou non.</p><div class="legend-chips"><i>barres de baleines</i><i>flux monétaire</i></div>
+<img alt="Pilier III : momentum et flux monétaire — baleines" class="shot" loading="lazy" src="../../img/docs/mod-whales.jpg"/></div></div></section>
+<section class="step" data-step="4"><div class="wrap"><div class="glass reveal">
+<div class="step-n">04</div><div class="kk">ÉPUISEMENT</div><h3>Surchauffe et divergences</h3><p>Une échelle de surchauffe et des cercles de divergence marquent les moments où un mouvement n'a plus de carburant.</p><div class="legend-chips"><i>6 bandes d'oscillateurs</i><i>cercles de divergence · 3–11</i></div>
+<img alt="Moteur d'épuisement — échelle de surchauffe et divergences" class="shot" loading="lazy" src="../../img/docs/mod-divergence.jpg"/></div></div></section>
+<section class="step" data-step="5"><div class="wrap"><div class="glass reveal">
+<div class="step-n">05</div><div class="kk">SIGNAUX</div><h3>Repères sur le graphique</h3><p>Pump et Dump marquent les cassures d'un range serré, H et L marquent les extrêmes rejetés, les cercles de divergence marquent les mouvements épuisés — directement sur les bougies.</p><div class="legend-chips"><i>Pump / Dump</i><i>repères H / L</i><i>cercles de divergence</i></div>
+<img alt="Pump et Dump sur XAUUSD H1" class="shot" loading="lazy" src="../../img/docs/mod-candle-signals.jpg"/></div></div></section>
+<section class="step" data-step="6"><div class="wrap"><div class="glass reveal">
+<div class="step-n">06</div><div class="kk">LIQUIDITÉ</div><h3>Où sont les stops</h3><p>La carte thermique de liquidité montre où reposent les ordres stop au-delà des plus hauts et des plus bas de swing, et lesquels le prix a déjà pris.</p><div class="legend-chips"><i>bandes de liquidité</i><i>niveaux pris</i></div>
+<img alt="Carte thermique de liquidité sur XAUUSD M15" class="shot" loading="lazy" src="../../img/docs/mod-heat-map.jpg"/></div></div></section>
+<section class="sec"><div class="wrap reveal">
+<div class="label">Dans MetaTrader 5</div>
+<h2>Le vrai graphique. <em>Tous les modules à la fois.</em></h2>
+<p class="lead2">TUDAS, version actuelle, sur l'or — captures d'écran prises par l'indicateur lui-même dans MetaTrader 5. Lisez chaque module dans la <a href="../docs/" style="color:var(--gold2)">documentation</a>.</p>
+<img alt="TUDAS by ARGUS sur XAUUSD H1 dans MetaTrader 5" class="shot" loading="lazy" src="../../img/docs/tv-full-h1.jpg"/>
+<p class="note">XAUUSD H1, du 26 nov. au 11 déc. 2026.</p>
+<img alt="TUDAS by ARGUS sur XAUUSD M15 dans MetaTrader 5" class="shot" loading="lazy" src="../../img/docs/tv-full-m15.jpg" style="margin-top:26px"/>
+<p class="note">XAUUSD M15, du 9 au 11 déc. 2026.</p>
+</div></section>
+<section class="sec"><div class="wrap reveal">
+<div class="label">TUDAS expliqué</div>
+<h2>Un graphique de l'or, quatre étapes. <em>Sept minutes.</em></h2>
+<p class="lead2">Direction, niveaux, carburant et déclencheurs — chaque module de TUDAS sur un vrai graphique XAUUSD, avec les règles exactes qui le sous-tendent.</p>
+<video class="shot" controls="" playsinline="" poster="../../img/video/tudas_explainer.jpg" preload="none" style="width:100%;border-radius:14px;background:#000"><source src="../../img/video/tudas_explainer.mp4" type="video/mp4"/></video>
+<img alt="Lisez un graphique de l'or en quatre étapes avec TUDAS d'ARGUS : direction, niveaux, carburant, déclencheur" class="shot" loading="lazy" src="../../img/site/tudas-four-steps.jpg" style="margin-top:30px"/>
+</div></section>
+<section class="sec"><div class="wrap center reveal">
+<div class="label">Comment se lit un trade</div>
+<h2>Direction, niveau, carburant, déclencheur. <em>C'est vous qui décidez.</em></h2>
+<p class="lead2" style="margin-left:auto;margin-right:auto">TUDAS ne trade pas à votre place. Il rassemble au même endroit les raisons d'un trade, pour que la décision prenne quelques secondes au lieu d'un écran plein de fenêtres. Téléchargez la démo gratuite et lancez-la dans le testeur de stratégies MetaTrader 5 sur n'importe quel historique de l'or avant de vous décider.</p>
+<div class="btns" style="justify-content:center"><a class="btn solid" href="https://www.mql5.com/en/market/product/209817" rel="noopener" target="_blank">Essayer la démo gratuite</a><a class="btn line" href="https://www.mql5.com/en/market/product/197448" rel="noopener" target="_blank">Acheter · 500 $</a></div>
+</div></section>
+<section class="sec"><div class="wrap grid2 reveal">
+<div><div class="label"><span class="dot"></span>En direct chaque jour de semaine</div><h2>Regardez-le trader l'or. <em>En temps réel.</em></h2>
+<p class="lead2">Chaque jour de semaine à partir de 8 h 20, heure de New York, Yevhen trade XAUUSD en direct sur YouTube avec TUDAS sur le graphique : chaque entrée, chaque stop, chaque sortie au moment où elle se produit. Pas de montage, pas de rediffusion.</p>
+<div class="btns"><a class="btn solid" href="https://www.youtube.com/@tudasgold" rel="noopener" target="_blank">Rejoindre le direct</a><a class="btn line" href="https://t.me/+_ktABNUeWCY2YmEx" rel="noopener" target="_blank">Signaux gratuits sur l'or sur Telegram</a></div></div>
+<div class="live-box" style="background:linear-gradient(rgba(7,7,7,.25),rgba(7,7,7,.6)), url(../../live_bg.jpg) center/cover;margin:0"><div class="play">▶</div></div>
+</div></section>
+<section class="sec"><div class="wrap glass reveal" style="max-width:900px">
+<div class="kk">COURTIER</div><h3>Le courtier avec lequel je trade l'or</h3><p>J'utilise TUDAS en direct chez IC Markets (compte Raw spread). Ceci est mon lien d'affiliation : ouvrir un compte par ce lien soutient la chaîne, sans frais supplémentaires pour vous.</p>
+<div class="btns" style="margin-top:22px"><a class="btn line" href="https://ic.com/?camp=94842" rel="noopener sponsored" target="_blank">Ouvrir un compte IC Markets</a></div>
+<p class="note">Le trading de CFD comporte un risque important de perte. Ceci ne constitue pas un conseil financier.</p>
+</div></section>
+</main>
+<footer class="site">
+<div><div class="logo">ARGUS<small>PAR SIMPLAI.TECH</small></div><p style="margin-top:16px;max-width:320px;line-height:1.7">L'or tradé en direct avec TUDAS sur le graphique. Indicateurs, Expert Advisors et outils pour MetaTrader 5.</p></div>
+<div><div class="h">Produits</div><a href="../tudas/">TUDAS by ARGUS</a><a href="../products/">Teleport by Argus</a><a href="../products/">Tous les produits</a><a href="../argus/">ARGUS V9</a></div>
+<div><div class="h">Apprendre</div><a href="../docs/">Documentation</a><a href="../start/">Démarrage rapide</a><a href="../faq/">FAQ</a><a href="../glossary/">Glossaire</a><a href="../learn/">Guides</a><a href="../concepts/">Notions</a><a href="../questions/">Questions</a><a href="https://www.youtube.com/@tudasgold" rel="noopener" target="_blank">YouTube · or en direct</a><a href="https://t.me/+_ktABNUeWCY2YmEx" rel="noopener" target="_blank">Telegram · signaux gratuits</a></div>
+<div><div class="h">Or</div><a href="../gold/">L'or aujourd'hui</a><a href="../calendar/">Calendrier économique</a><a href="../tools/">Calculateurs</a><a href="../tools/sessions/">Sessions de trading</a></div>
+<div><div class="h">Entreprise</div><a href="../about/">À propos</a><a href="../compare/">Comparer les produits</a><a href="../changelog/">Historique des versions</a><a href="../risk/">Avertissement sur les risques</a><a href="../privacy/">Confidentialité</a><a href="mailto:yevhen.hladchenko1@gmail.com">E-mail</a><a href="https://www.mql5.com/en/users/yevhenhladchenko/seller" rel="noopener" target="_blank">MQL5</a><a href="https://www.linkedin.com/in/yevhen-hladchenko-8aa625247/" rel="noopener" target="_blank">LinkedIn</a></div>
+</footer>
+<script src="../../vendor/gsap.min.js"></script><script src="../../vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/jsm/"}}</script>
+<script src="../../sub.js" type="module"></script><script src="../../tudas.js" type="module"></script><script src="../../fx.js" type="module"></script>
+<script data-langs="1">document.addEventListener('click',function(e){document.querySelectorAll('details.langs[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});</script></body></html>
