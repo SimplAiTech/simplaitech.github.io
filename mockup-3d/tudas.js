@@ -66,7 +66,7 @@ const STEP = { 1: ["ema", "channel"], 2: ["ema", "channel", "zones", "vp"], 3: [
                5: ["ema", "channel", "zones", "vp", "div", "flow", "whales", "overheat"], 6: ["ema", "channel", "zones", "vp", "div", "flow", "whales", "overheat"] };
 const panel = document.createElement("div"); panel.className = "modpanel";
 panel.innerHTML = `<div class="mp-h"><span>TUDAS MODULES</span><button class="mp-all">ALL</button><button class="mp-none">NONE</button></div>` +
-  MODS.map(([k, n]) => `<button class="mp-b" data-k="${k}"><i></i>${n}</button>`).join("") + `<div class="mp-n">Click to switch modules on and off — like the panel in MetaTrader 5.</div>`;
+  MODS.map(([k, n]) => `<button class="mp-b" data-k="${k}"><i></i>${n}</button>`).join("") + `<div class="mp-n">${({ru: "Нажмите на модуль, чтобы показать или скрыть его на демо-графике.", es: "Haz clic en un módulo para mostrarlo u ocultarlo en este gráfico de demostración.", fr: "Cliquez sur un module pour l’afficher ou le masquer sur ce graphique de démonstration."})[document.documentElement.lang] || "Click a module to show or hide it on this demo chart."}</div>`;
 document.body.appendChild(panel);
 let manual = false;
 function sync() { panel.querySelectorAll(".mp-b").forEach(b => b.classList.toggle("on", L[b.dataset.k].on)); }

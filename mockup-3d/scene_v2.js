@@ -6,12 +6,13 @@ import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const AR = document.body.dataset.root || "./";   // корень ассетов (языковые копии /ru/ /es/ /fr/ лежат на уровень глубже)
 
 const small = innerWidth < 860;
 const weak = (navigator.deviceMemory && navigator.deviceMemory <= 3) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const N = weak ? 5000 : small ? 11000 : 22000;
-const candles = (await (await fetch("candles.json")).json()).bars;   // [o,h,l,c] × 48, XAUUSD H4
+const candles = (await (await fetch(AR + "candles.json")).json()).bars;   // [o,h,l,c] × 48, XAUUSD H4
 
 const canvas = document.getElementById("scene");
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: false });
@@ -231,7 +232,7 @@ refl.matrixAutoUpdate = false;
 scene.add(refl);
 
 // ---------- карта мира огнями (фон, как на баннере) ----------
-const mapPts = await (await fetch("map.json")).json();
+const mapPts = await (await fetch(AR + "map.json")).json();
 const mg = new THREE.BufferGeometry(), mN = mapPts.length;
 const mp = new Float32Array(mN * 3), mc = new Float32Array(mN * 3), ms = new Float32Array(mN);
 mapPts.forEach(([x, y, w], i) => { mp.set([x * 8.5, y * 4.3, 0], i * 3); mc.set(w === 1 ? mixc(FIRE, PALE, Math.random() * 0.7) : w === 2 ? mixc([0.55, 0.3, 0.07], [0.8, 0.5, 0.15], Math.random()) : mixc([0.3, 0.16, 0.04], [0.5, 0.28, 0.08], Math.random()), i * 3); ms[i] = Math.random() * (w === 1 ? 1 : 0.45); });
@@ -291,7 +292,7 @@ function bgLayer(file, aspect, dim, stageAt) {
   fit(); addEventListener("resize", fit);
   return { m, mesh, stageAt };
 }
-const layers = [bgLayer(small ? "hero_bg_m.jpg" : "hero_bg.jpg", 2986 / 1280, 0.8, 0), bgLayer("vault_bg.jpg", 2688 / 1512, 0.42, 3)];
+const layers = [bgLayer(AR + (small ? "hero_bg_m.jpg" : "hero_bg.jpg"), 2986 / 1280, 0.8, 0), bgLayer(AR + "vault_bg.jpg", 2688 / 1512, 0.42, 3)];
 
 // ---------- линия горизонта и мокрый пол ----------
 const fN = 2600, fg = new THREE.BufferGeometry(), fp = new Float32Array(fN * 3), fc = new Float32Array(fN * 3), fs = new Float32Array(fN);

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex, nofollow" name="robots"/>
+<title>Cuentas de challenge en vivo — Teleport PRO by Argus</title><meta content="Cuentas de challenge de prop firms operadas con Teleport PRO, en vivo: balance, equity y línea de equity." name="description"/>
+<link href="../../argus.ico" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=DM+Sans:wght@300;400;500&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="../../site.css" rel="stylesheet"/>
+<style>
+  .acc-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .acc { position:relative; padding:26px 26px 18px; border-radius:12px; background:linear-gradient(160deg, rgba(30,26,22,.82), rgba(10,8,6,.92)); backdrop-filter:blur(14px); }
+  .acc::before { content:""; position:absolute; inset:0; border-radius:12px; padding:1px; pointer-events:none; background:linear-gradient(135deg,#e8eaee 0%,#6d7078 30%,#f59a1b 60%,#3a3c42 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.5; }
+  .acc .hd { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .acc .nm { font-family:'Cormorant Garamond',serif; font-size:30px; } .acc .tot { font-family:'IBM Plex Mono',monospace; font-size:14px; }
+  .acc .row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:16px; }
+  .acc .row div span { display:block; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--muted); }
+  .acc .row div b { font-family:'IBM Plex Mono',monospace; font-weight:500; font-size:17px; color:#eee6d6; }
+  .acc canvas { width:100%; height:90px; margin-top:16px; display:block; }
+  @media (max-width:860px) { .acc-grid { grid-template-columns:1fr; } }
+</style>
+<style data-langs="1">nav .langs{display:flex;gap:2px;margin:0 14px 0 auto;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:1.5px}nav .langs a{color:#8b8478;text-decoration:none;padding:5px 6px;border-radius:4px}nav .langs a:hover{color:#ffd38a}nav .langs a.on{color:#0b0906;background:linear-gradient(135deg,#ffd38a,#e07a0c)}@media(max-width:900px){nav .langs{margin-right:6px;font-size:9px}nav .langs a{padding:4px}}</style><link href="https://simplaitech.github.io/mockup-3d/accounts/" hreflang="en" rel="alternate"/><link href="https://simplaitech.github.io/mockup-3d/ru/accounts/" hreflang="ru" rel="alternate"/><link href="https://simplaitech.github.io/mockup-3d/es/accounts/" hreflang="es" rel="alternate"/><link href="https://simplaitech.github.io/mockup-3d/fr/accounts/" hreflang="fr" rel="alternate"/><link href="https://simplaitech.github.io/mockup-3d/accounts/" hreflang="x-default" rel="alternate"/></head>
+<body data-bg="hero_bg.jpg" data-bg-aspect="2.3328125" data-root="../../">
+<canvas id="scene"></canvas><div class="vignette"></div>
+<nav><a class="logo" href="../index.html" style="text-decoration:none">ARGUS<small>BY SIMPLAI.TECH</small></a><ul><li><a href="../tudas/">TUDAS</a></li><li><a href="../index.html#s-teleport">Teleport</a></li><li><a href="../index.html#s-live">En vivo</a></li><li><a href="../products/">Productos</a></li><li><a href="../docs/">Docs</a></li><li><a href="../learn/">Guías</a></li><li><a href="../argus/">ARGUS</a></li></ul><div class="langs"><a href="../../accounts/" hreflang="en">EN</a><a href="../../ru/accounts/" hreflang="ru">RU</a><a class="on" href="../../es/accounts/" hreflang="es">ES</a><a href="../../fr/accounts/" hreflang="fr">FR</a></div><a class="pill" href="https://www.mql5.com/en/market/product/209817" rel="noopener" target="_blank">TUDAS gratis</a></nav>
+<div class="ticker"><span class="dot"></span>XAUUSD <b id="px">—</b> <i id="pxchg"></i></div>
+<button class="snd" id="snd">SIN SONIDO</button>
+<div class="cur" id="cur"><i></i></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div><div class="trail"></div>
+<main>
+<section class="page-hero" style="min-height:60vh"><div class="wrap">
+<div class="crumbs hh"><a href="../index.html">ARGUS</a> / Cuentas en vivo</div>
+<div class="label hh"><span class="dot"></span>Cuentas en vivo</div>
+<h1 class="hh">Mis cuentas de challenge.<br/><em>En tiempo real.</em></h1>
+<p class="lead2 hh">Las cuentas de challenge de prop firms que opero, copiadas por Teleport PRO by Argus. El balance, el equity y la línea de equity se actualizan automáticamente cada pocos minutos. Los números de cuenta están ocultos. Las ganancias y las pérdidas se muestran tal como son.</p>
+<div class="mono hh" id="acc-upd">—</div>
+</div></section>
+<section class="sec" style="padding-top:10px"><div class="wrap">
+<div class="acc-grid" id="acc-grid"></div>
+<div class="glass reveal" id="acc-empty" style="display:none;max-width:760px">
+<div class="kk">CONECTANDO</div><h3>Se está conectando el feed en vivo.</h3>
+<p>Las tarjetas de cuenta aparecen aquí en cuanto llegue la primera actualización desde el terminal de trading.</p>
+</div>
+<p class="note">Cuentas reales de prop firms operadas con Teleport PRO by Argus. No es una oferta ni un consejo de inversión; operar implica riesgo y los resultados pasados no garantizan resultados futuros.</p>
+</div></section>
+</main>
+<footer class="site">
+<div><div class="logo">ARGUS<small>BY SIMPLAI.TECH</small></div><p style="margin-top:16px;max-width:320px;line-height:1.7">Oro operado en vivo con TUDAS en el gráfico. Indicadores, Expert Advisors y herramientas para MetaTrader 5.</p></div>
+<div><div class="h">Productos</div><a href="../tudas/">TUDAS by ARGUS</a><a href="../products/">Teleport by Argus</a><a href="../products/">Todos los productos</a><a href="../argus/">ARGUS V9</a></div>
+<div><div class="h">Aprende</div><a href="../docs/">Documentación</a><a href="../start/">Inicio rápido</a><a href="../faq/">FAQ</a><a href="../glossary/">Glosario</a><a href="../learn/">Guías</a><a href="https://www.youtube.com/@tudasgold" rel="noopener" target="_blank">YouTube · oro en vivo</a><a href="https://t.me/+_ktABNUeWCY2YmEx" rel="noopener" target="_blank">Telegram · señales gratis</a></div>
+<div><div class="h">Empresa</div><a href="../about/">Acerca de</a><a href="../compare/">Comparar productos</a><a href="../changelog/">Registro de cambios</a><a href="../risk/">Aviso de riesgo</a><a href="../privacy/">Privacidad</a><a href="mailto:yevhen.hladchenko1@gmail.com">Correo</a><a href="https://www.mql5.com/en/users/yevhenhladchenko/seller" rel="noopener" target="_blank">MQL5</a><a href="https://www.linkedin.com/in/yevhen-hladchenko-8aa625247/" rel="noopener" target="_blank">LinkedIn</a></div>
+</footer>
+<script src="../../vendor/gsap.min.js"></script><script src="../../vendor/ScrollTrigger.min.js"></script>
+<script type="importmap">{"imports":{"three":"../../vendor/three.module.js","three/addons/":"../../vendor/jsm/"}}</script>
+<script src="../../sub.js" type="module"></script><script src="../../accounts.js" type="module"></script><script src="../../fx.js" type="module"></script>
+</body></html>

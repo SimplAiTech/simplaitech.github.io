@@ -227,3 +227,8 @@ nav ul a.on { color:var(--gold2); }
   .modpanel { left:0; right:0; bottom:54px; width:auto; border-radius:0; padding:8px 10px; display:flex; gap:6px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
   .modpanel::-webkit-scrollbar { display:none; } .mp-h, .mp-n { display:none; } .mp-b { width:auto; margin:0; flex:none; padding:7px 10px; font-size:10.5px; }
 }
+/* переключатель языка (13.12) */
+nav .langs { display:flex; gap:2px; margin-right:14px; font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:1.5px; }
+nav .langs a { color:var(--muted); text-decoration:none; padding:5px 6px; border-radius:4px; }
+nav .langs a:hover { color:var(--gold2); } nav .langs a.on { color:#0b0906; background:linear-gradient(135deg,#ffd38a,#e07a0c); }
+@media (max-width:900px) { nav .langs { margin-right:6px; font-size:9px; } nav .langs a { padding:4px 4px; } }
