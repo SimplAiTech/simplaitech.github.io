@@ -227,3 +227,7 @@ nav ul a.on { color:var(--gold2); }
   .modpanel { left:0; right:0; bottom:54px; width:auto; border-radius:0; padding:8px 10px; display:flex; gap:6px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
   .modpanel::-webkit-scrollbar { display:none; } .mp-h, .mp-n { display:none; } .mp-b { width:auto; margin:0; flex:none; padding:7px 10px; font-size:10.5px; }
 }
+/* 14.12: затемнение под колонкой текста статей — текст не на огнях карты */
+.article::before { content:""; position:absolute; z-index:-1; top:90px; bottom:0; left:-60px; right:-60px; pointer-events:none;
+  background:radial-gradient(110% 60% at 50% 20%, rgba(6,5,4,.86) 0%, rgba(6,5,4,.78) 60%, rgba(6,5,4,.55) 100%); filter:blur(20px); }
+.article p, .article .desc, .article li { text-shadow:0 0 14px rgba(0,0,0,.9), 0 1px 2px rgba(0,0,0,.9); }
