@@ -4,7 +4,7 @@
 
 ## Main
 - [TUDAS by ARGUS](https://argus.gold/tudas/): the gold indicator for MetaTrader 5 — modules, video, documentation
-- [Products](https://argus.gold/products/): TUDAS, Teleport by Argus (Telegram to MT5 copier), Teleport PRO (coming soon), Expert Advisors
+- [Products](https://argus.gold/products/): TUDAS, Teleport by Argus (Telegram to MT5 copier), Teleport PRO ($99, all your MT5 accounts), Expert Advisors
 - [Gold today](https://argus.gold/gold/): live XAUUSD price, daily and hourly range, weekly reviews
 - [Economic calendar](https://argus.gold/calendar/): 13 US releases measured on 1-minute XAUUSD data — how much each moves gold
 - [Calculators](https://argus.gold/tools/): position size, pip value, margin, swap, risk-reward, ATR stop, drawdown recovery, sessions
